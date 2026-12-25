@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>UJLL1093 / EJLL1093 — Introduction to Korean | By Zhi Wei</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, Noto Sans KR, Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            kr: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+            zh: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===================================================================== */
+    /* 6 CURATED COLOR THEMES (CSS VARIABLES)                                */
+    /* ===================================================================== */
+    :root,
+    [data-theme='light'] {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --subtle: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --dot: #4f46e5;
+    }
+
+    [data-theme='dark'] {
+      --bg: #0b1120;
+      --card: #111827;
+      --subtle: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #a5b4fc;
+      --header-bg: rgba(17, 24, 39, 0.9);
+      --dot: #6366f1;
+    }
+
+    [data-theme='sakura'] {
+      --bg: #fff5f7;
+      --card: #ffffff;
+      --subtle: #ffe4eb;
+      --text: #3b0d1f;
+      --muted: #8c4a62;
+      --border: #fbcfe8;
+      --accent: #db2777;
+      --accent-soft: #fce7f3;
+      --accent-text: #be185d;
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --dot: #ec4899;
+    }
+
+    [data-theme='matcha'] {
+      --bg: #f3f7f2;
+      --card: #ffffff;
+      --subtle: #e5efe3;
+      --text: #14291a;
+      --muted: #4b6b53;
+      --border: #cfe0cc;
+      --accent: #15803d;
+      --accent-soft: #dcfce7;
+      --accent-text: #166534;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --dot: #16a34a;
+    }
+
+    [data-theme='navy'] {
+      --bg: #0c172b;
+      --card: #132340;
+      --subtle: #1c3157;
+      --text: #f1f5f9;
+      --muted: #93b0d8;
+      --border: #253f6e;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #7dd3fc;
+      --header-bg: rgba(19, 35, 64, 0.92);
+      --dot: #38bdf8;
+    }
+
+    [data-theme='paper'] {
+      --bg: #f7f3eb;
+      --card: #fffdf8;
+      --subtle: #efe7d8;
+      --text: #2c241b;
+      --muted: #786a58;
+      --border: #e4d8c3;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --header-bg: rgba(255, 253, 248, 0.92);
+      --dot: #d97706;
+    }
+
+    /* Theme Utility Classes */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    .t-card {
+      background-color: var(--card);
+      border-color: var(--border);
+    }
+
+    .t-subtle {
+      background-color: var(--subtle);
+      border-color: var(--border);
+    }
+
+    .t-text {
+      color: var(--text);
+    }
+
+    .t-muted {
+      color: var(--muted);
+    }
+
+    .t-border {
+      border-color: var(--border);
+    }
+
+    .t-accent-bg {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .t-accent-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--border);
+    }
+
+    .t-accent-text {
+      color: var(--accent-text);
+    }
+
+    .t-header {
+      background-color: var(--header-bg);
+      border-color: var(--border);
+    }
+
+    .tap-none {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Mobile Bottom Bar Safe Area */
+    .safe-bottom {
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+    }
+
+    /* Speaker Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.08); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+    .speaking-pulse {
+      animation: pulseRing 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen antialiased selection:bg-indigo-500/20">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER                                                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 t-header backdrop-blur-md border-b">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Left: Taegeukgi Flag + Course Title + By Zhi Wei -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- South Korean Taegeukgi Flag Inline SVG -->
+          <div class="w-10 h-7 sm:w-11 sm:h-8 rounded-lg overflow-hidden border t-border bg-white shadow-xs shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 90 60" class="w-full h-full" aria-label="South Korea Flag">
+              <rect width="90" height="60" fill="#ffffff" />
+              <!-- Taegeuk -->
+              <g transform="translate(45,30) rotate(-33.7)">
+                <circle r="14" fill="#cd2e3a" />
+                <path d="M -14,0 A 14,14 0 0,0 14,0 A 7,7 0 0,0 0,0 A 7,7 0 0,1 -14,0 Z" fill="#0047a0" />
+              </g>
+              <!-- Geon (top-left, 3 solid) -->
+              <g transform="translate(21,14) rotate(-33.7)" fill="#111827">
+                <rect x="-8" y="-5" width="16" height="2.4" />
+                <rect x="-8" y="-1.2" width="16" height="2.4" />
+                <rect x="-8" y="2.6" width="16" height="2.4" />
+              </g>
+              <!-- Gon (bottom-right, 3 broken) -->
+              <g transform="translate(69,46) rotate(-33.7)" fill="#111827">
+                <rect x="-8" y="-5" width="7" height="2.4" /><rect x="1" y="-5" width="7" height="2.4" />
+                <rect x="-8" y="-1.2" width="7" height="2.4" /><rect x="1" y="-1.2" width="7" height="2.4" />
+                <rect x="-8" y="2.6" width="7" height="2.4" /><rect x="1" y="2.6" width="7" height="2.4" />
+              </g>
+              <!-- Gam (top-right, broken-solid-broken) -->
+              <g transform="translate(69,14) rotate(33.7)" fill="#111827">
+                <rect x="-8" y="-5" width="7" height="2.4" /><rect x="1" y="-5" width="7" height="2.4" />
+                <rect x="-8" y="-1.2" width="16" height="2.4" />
+                <rect x="-8" y="2.6" width="7" height="2.4" /><rect x="1" y="2.6" width="7" height="2.4" />
+              </g>
+              <!-- Ri (bottom-left, solid-broken-solid) -->
+              <g transform="translate(21,46) rotate(33.7)" fill="#111827">
+                <rect x="-8" y="-5" width="16" height="2.4" />
+                <rect x="-8" y="-1.2" width="7" height="2.4" /><rect x="1" y="-1.2" width="7" height="2.4" />
+                <rect x="-8" y="2.6" width="16" height="2.4" />
+              </g>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-xs sm:text-base font-extrabold tracking-tight t-text truncate leading-tight">
+              UJLL1093 / EJLL1093
+            </h1>
+            <p class="text-[10px] sm:text-xs t-muted truncate leading-tight">
+              Introduction to Korean <span class="mx-1 opacity-50">•</span>
+              <span class="font-semibold t-accent-text">By Zhi Wei</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language + Theme + Audio + Sync + Guide -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+          <!-- Translation Language Pill (Desktop & Tablet) -->
+          <div class="hidden sm:inline-flex p-0.5 rounded-xl t-subtle border" role="group" aria-label="Translation Language">
+            <button type="button" data-action="set-lang" data-lang="en" class="lang-btn min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-all">EN</button>
+            <button type="button" data-action="set-lang" data-lang="zh" class="lang-btn min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-all font-zh">中文</button>
+            <button type="button" data-action="set-lang" data-lang="both" class="lang-btn min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-all font-zh">EN+中文</button>
+          </div>
+
+          <!-- Mobile Compact Language Cycle Button -->
+          <button
+            type="button"
+            data-action="cycle-lang"
+            class="sm:hidden tap-none min-h-[40px] px-2 rounded-xl text-xs font-bold t-accent-soft border flex flex-col items-center justify-center leading-none gap-0.5"
+            title="Switch Translation Language"
+          >
+            <span id="mobile-lang-btn" class="text-[10px] font-extrabold font-zh">EN+中</span>
+            <span class="text-[8px] font-semibold opacity-80">Lang</span>
+          </button>
+
+          <!-- Theme Switcher Button -->
+          <button
+            type="button"
+            data-action="open-theme-modal"
+            class="tap-none min-h-[40px] min-w-[38px] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold t-subtle border t-text hover:opacity-90 transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5"
+            title="Change Theme"
+            aria-label="Change Theme"
+          >
+            <span id="header-theme-dot" class="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0"></span>
+            <span class="sm:hidden text-[8px] font-bold leading-none t-muted">Theme</span>
+            <span class="hidden lg:inline" id="header-theme-name">Light</span>
+          </button>
+
+          <!-- Audio Settings Button -->
+          <button
+            type="button"
+            data-action="open-audio-modal"
+            class="tap-none min-h-[40px] min-w-[38px] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold t-accent-soft border hover:opacity-90 transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5"
+            title="Korean Audio Settings"
+            aria-label="Korean Audio Settings"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <span class="sm:hidden text-[8px] font-bold leading-none">Voice</span>
+            <span id="header-audio-label" class="hidden md:inline">HD · 1.0x</span>
+          </button>
+
+          <!-- Sync / Backup Button -->
+          <button
+            type="button"
+            data-action="open-backup-modal"
+            class="tap-none min-h-[40px] min-w-[38px] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold t-subtle border t-text hover:opacity-90 transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5"
+            title="Sync & Backup Progress"
+            aria-label="Sync and Backup Progress"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+            </svg>
+            <span class="sm:hidden text-[8px] font-bold leading-none t-muted">Sync</span>
+            <span class="hidden lg:inline">Sync</span>
+          </button>
+
+          <!-- Quick Guide / Help Button -->
+          <button
+            type="button"
+            data-action="open-guide-modal"
+            class="tap-none min-h-[40px] min-w-[38px] px-1.5 sm:px-2.5 rounded-xl text-xs font-semibold t-subtle border t-text hover:opacity-90 transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5"
+            title="How to Use / 使用指南"
+            aria-label="How to Use Guide"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="sm:hidden text-[8px] font-bold leading-none t-muted">Guide</span>
+            <span class="hidden lg:inline">Guide</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Mastery Progress Bar -->
+      <div class="mt-2 flex items-center gap-2.5">
+        <div class="flex-1 h-2 rounded-full t-subtle overflow-hidden">
+          <div id="mastery-bar" class="h-full rounded-full t-accent-bg transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="text-[11px] font-bold t-muted shrink-0 flex items-center gap-2">
+          <span id="mastery-text">0 / 173 (0%)</span>
+          <span class="opacity-40">•</span>
+          <span id="starred-text" class="text-amber-500">★ 0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-5">
+
+    <!-- Desktop / Tablet 5-Tab Navigation -->
+    <nav class="hidden md:grid grid-cols-5 gap-1.5 p-1.5 rounded-2xl t-card border shadow-xs" role="tablist">
+      <button type="button" data-action="switch-tab" data-tab="study" class="nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+        <span>📖</span><span>Study</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="quiz" class="nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+        <span>✅</span><span>Quiz</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="cards" class="nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+        <span>🃏</span><span>3D Cards</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="verbs" class="nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+        <span>✍️</span><span>Verbs (Sec B)</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="numbers" class="nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2">
+        <span>🔢</span><span>Numbers</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 1: STUDY MODE                                                 -->
+    <!-- =================================================================== -->
+    <section id="panel-study" class="space-y-4">
+      <!-- Search + Filters -->
+      <div class="t-card border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 t-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="study-search"
+              type="search"
+              placeholder="Search Korean, English, 中文, or Malay spelling..."
+              class="w-full min-h-[44px] pl-10 pr-4 rounded-xl t-subtle border text-sm t-text placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            />
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <button type="button" data-action="set-status-filter" data-status="all" class="status-pill min-h-[40px] px-3 rounded-xl text-xs font-bold transition-all shrink-0">All</button>
+            <button type="button" data-action="set-status-filter" data-status="unmastered" class="status-pill min-h-[40px] px-3 rounded-xl text-xs font-bold transition-all shrink-0">To Learn</button>
+            <button type="button" data-action="set-status-filter" data-status="starred" class="status-pill min-h-[40px] px-3 rounded-xl text-xs font-bold transition-all shrink-0">★ Starred</button>
+            <button type="button" data-action="toggle-malay" id="btn-toggle-malay" class="min-h-[40px] px-3 rounded-xl text-xs font-semibold t-subtle border t-text shrink-0">Hide Malay</button>
+            <button type="button" data-action="toggle-meaning" id="btn-toggle-meaning" class="min-h-[40px] px-3 rounded-xl text-xs font-semibold t-subtle border t-text shrink-0">Hide Meaning</button>
+          </div>
+        </div>
+
+        <!-- Category Pills (Horizontal scroll on mobile) -->
+        <div id="study-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Result Count -->
+      <div class="flex items-center justify-between px-1 text-xs t-muted">
+        <span id="study-count-label">Showing 0 items</span>
+        <span class="hidden sm:inline">Tip: Tap 🔊 to hear HD Korean pronunciation</span>
+      </div>
+
+      <!-- Study Cards Grid -->
+      <div id="study-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 2: QUIZ MODE (MCQ + ACTIVE RECALL)                            -->
+    <!-- =================================================================== -->
+    <section id="panel-quiz" class="hidden space-y-4">
+      <!-- Quiz Controls -->
+      <div class="t-card border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Sub-mode toggle -->
+          <div class="inline-flex p-1 rounded-xl t-subtle border">
+            <button type="button" data-action="set-quiz-mode" data-mode="mcq" id="quiz-sub-mcq" class="min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-all">Multiple Choice (MCQ)</button>
+            <button type="button" data-action="set-quiz-mode" data-mode="recall" id="quiz-sub-recall" class="min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-all">Active Recall List</button>
+          </div>
+
+          <!-- Category Select -->
+          <select id="quiz-cat-select" class="min-h-[40px] px-3 rounded-xl t-subtle border text-xs sm:text-sm font-semibold t-text focus:outline-none">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <!-- MCQ Stats Strip -->
+        <div id="mcq-stats-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t t-border text-xs font-bold">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600">Score: <span id="mcq-score">0 / 0</span></span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600">🔥 Streak: <span id="mcq-streak">0</span></span>
+            <span class="px-2.5 py-1 rounded-lg t-subtle t-muted">Best: <span id="mcq-best">0</span></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="toggle-mcq-dir" id="btn-mcq-dir" class="min-h-[36px] px-3 rounded-lg t-accent-soft border text-xs font-bold">KR → Meaning</button>
+            <button type="button" data-action="reset-mcq" class="min-h-[36px] px-3 rounded-lg t-subtle border t-muted text-xs font-bold">Reset</button>
+          </div>
+        </div>
+
+        <!-- Recall Controls Strip -->
+        <div id="recall-controls-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-2 border-t t-border">
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="shuffle-recall" class="min-h-[38px] px-3.5 rounded-xl t-subtle border text-xs font-bold t-text">🔀 Shuffle</button>
+            <button type="button" data-action="toggle-all-recall" id="btn-toggle-all-recall" class="min-h-[38px] px-3.5 rounded-xl t-accent-soft border text-xs font-bold">Show All</button>
+          </div>
+          <span id="recall-counter" class="text-xs font-bold t-muted">0 / 0 revealed</span>
+        </div>
+      </div>
+
+      <!-- MCQ Card Area -->
+      <div id="mcq-container" class="t-card border rounded-3xl p-5 sm:p-7 shadow-xs max-w-2xl mx-auto space-y-5"></div>
+
+      <!-- Active Recall List Area -->
+      <div id="recall-list" class="hidden space-y-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 3: 3D FLASHCARDS                                              -->
+    <!-- =================================================================== -->
+    <section id="panel-cards" class="hidden space-y-4 max-w-2xl mx-auto">
+      <div class="t-card border rounded-2xl p-3.5 shadow-xs flex flex-wrap items-center justify-between gap-2">
+        <select id="card-cat-select" class="min-h-[40px] px-3 rounded-xl t-subtle border text-xs sm:text-sm font-semibold t-text focus:outline-none">
+          <option value="all">All Categories</option>
+        </select>
+        <div class="flex items-center gap-2">
+          <button type="button" data-action="shuffle-cards" class="min-h-[40px] px-3 rounded-xl t-subtle border text-xs font-bold t-text">🔀 Shuffle</button>
+          <span id="card-counter" class="text-xs font-bold t-muted px-2">1 / 1</span>
+        </div>
+      </div>
+
+      <!-- 3D Flip Container (Swipeable) -->
+      <div id="flashcard-stage" class="perspective-1000 cursor-pointer select-none tap-none">
+        <div id="flashcard-inner" class="relative w-full min-h-[300px] sm:min-h-[340px] transition-transform duration-500 preserve-3d">
+          <!-- FRONT -->
+          <div class="absolute inset-0 backface-hidden t-card border-2 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-cat-badge" class="text-xs font-bold px-3 py-1 rounded-full t-accent-soft border">Category</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="fc-speak" class="min-w-[42px] min-h-[42px] rounded-xl t-accent-soft border flex items-center justify-center text-base" title="Listen">🔊</button>
+                <button type="button" data-action="fc-star" id="fc-star-btn" class="min-w-[42px] min-h-[42px] rounded-xl t-subtle border flex items-center justify-center text-base" title="Star">☆</button>
+              </div>
+            </div>
+            <div class="text-center space-y-3 my-auto py-4">
+              <div id="fc-front-kr" class="font-kr text-4xl sm:text-5xl font-black t-text tracking-tight break-words">안녕하세요</div>
+              <div id="fc-front-malay" class="inline-block px-3.5 py-1 rounded-xl t-accent-soft text-sm sm:text-base font-bold">an-nyong-ha-se-yo</div>
+            </div>
+            <div class="text-center text-xs t-muted">Tap card or press <kbd class="px-1.5 py-0.5 rounded t-subtle border font-mono">Space</kbd> to flip • Swipe ←/→</div>
+          </div>
+
+          <!-- BACK -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 t-card border-2 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600">Meaning · 意思</span>
+              <button type="button" data-action="fc-speak" class="min-w-[42px] min-h-[42px] rounded-xl t-accent-soft border flex items-center justify-center text-base" title="Listen">🔊</button>
+            </div>
+            <div class="text-center space-y-2.5 my-auto py-4">
+              <div id="fc-back-meaning" class="text-2xl sm:text-3xl font-extrabold t-text font-zh leading-snug">Hello</div>
+              <div id="fc-back-note" class="text-xs sm:text-sm t-muted max-w-md mx-auto"></div>
+              <div class="pt-2">
+                <span id="fc-back-kr" class="font-kr text-lg font-bold t-accent-text">안녕하세요</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" data-action="fc-master" id="fc-master-btn" class="min-h-[44px] px-5 rounded-xl t-accent-bg text-sm font-bold shadow-xs">✓ Mark Known</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Flip / Next Buttons -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" data-action="fc-prev" class="min-h-[48px] rounded-2xl t-card border text-sm font-bold t-text hover:opacity-90">← Prev</button>
+        <button type="button" data-action="fc-flip" class="min-h-[48px] rounded-2xl t-accent-soft border text-sm font-bold">↻ Flip</button>
+        <button type="button" data-action="fc-next" class="min-h-[48px] rounded-2xl t-card border text-sm font-bold t-text hover:opacity-90">Next →</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 4: SECTION B VERB 3-FORMS LAB                                 -->
+    <!-- =================================================================== -->
+    <section id="panel-verbs" class="hidden space-y-4">
+      <div class="t-card border rounded-2xl p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold t-text font-zh">Section B: Action Words (동사) — 3 Forms</h2>
+            <p class="text-xs t-muted font-zh">Present (아요/어요) · Formal (ㅂ/습니다) · Honorific (-(으)십니다)</p>
+          </div>
+          <div class="inline-flex p-1 rounded-xl t-subtle border">
+            <button type="button" data-action="set-verb-mode" data-mode="ref" id="verb-tab-ref" class="min-h-[36px] px-3 rounded-lg text-xs font-bold">Reference</button>
+            <button type="button" data-action="set-verb-mode" data-mode="reveal" id="verb-tab-reveal" class="min-h-[36px] px-3 rounded-lg text-xs font-bold">Tap Reveal</button>
+            <button type="button" data-action="set-verb-mode" data-mode="type" id="verb-tab-type" class="min-h-[36px] px-3 rounded-lg text-xs font-bold">Type Check</button>
+          </div>
+        </div>
+
+        <!-- Exam Tip Note -->
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs t-text space-y-1 font-zh">
+          <div class="font-bold text-amber-600">📌 Exam Notes (Page 7 Check · 考试注意点):</div>
+          <p class="t-muted">
+            1) Honorific of <strong>먹다</strong> (eat) is <strong>드십니다 / 잡수십니다</strong>, <strong>마시다</strong> (drink) is <strong>드십니다</strong>, <strong>자다</strong> (sleep) is <strong>주무십니다</strong>, and <strong>있다</strong> (exist/be at) is <strong>계십니다</strong> (location) / <strong>있으십니다</strong> (possession).
+            2) Note: The printed sheet labeled Formal (ㅂ/습니다) as "해요체", though formally it is <strong>합쇼체</strong>.
+          </p>
+        </div>
+
+        <!-- Type Check Score Bar -->
+        <div id="verb-type-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-2 border-t t-border">
+          <div class="text-xs font-bold t-text">Score: <span id="verb-type-score" class="t-accent-text">0 / 0</span></div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="check-all-verbs" class="min-h-[38px] px-4 rounded-xl t-accent-bg text-xs font-bold">Check Answers</button>
+            <button type="button" data-action="clear-verb-inputs" class="min-h-[38px] px-3 rounded-xl t-subtle border text-xs font-bold t-muted">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verb Cards / Table Container -->
+      <div id="verbs-container" class="space-y-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANEL 5: NUMBERS & COUNTERS LAB                                     -->
+    <!-- =================================================================== -->
+    <section id="panel-numbers" class="hidden space-y-4">
+      <!-- Quick Rules Card -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="t-card border rounded-2xl p-4 shadow-xs space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-600 text-xs font-extrabold">Pure Korean · 固有数</span>
+            <span class="text-xs t-muted">(하나, 둘, 셋...)</span>
+          </div>
+          <p class="text-xs sm:text-sm t-text font-zh leading-relaxed">
+            Used for: <strong>개</strong> (things), <strong>마리</strong> (animals), <strong>권</strong> (books), <strong>분 / 명</strong> (people), <strong>살</strong> (age), <strong>시</strong> (o'clock), <strong>시간</strong> (hours duration).
+          </p>
+          <div class="p-2.5 rounded-xl t-subtle text-xs font-kr">
+            Short forms before counter: <strong>하나→한 · 둘→두 · 셋→세 · 넷→네 · 스물→스무</strong>
+          </div>
+        </div>
+
+        <div class="t-card border rounded-2xl p-4 shadow-xs space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 text-xs font-extrabold">Sino-Korean · 汉字数</span>
+            <span class="text-xs t-muted">(일, 이, 삼...)</span>
+          </div>
+          <p class="text-xs sm:text-sm t-text font-zh leading-relaxed">
+            Used for: <strong>원</strong> (money), <strong>분</strong> (minutes), <strong>월/일/년</strong> (dates), phone numbers.
+          </p>
+          <div class="p-2.5 rounded-xl t-subtle text-xs font-kr space-y-0.5">
+            <div>📅 Date: <strong>Year + Month + Day</strong> → 10 Oct 2026 = <strong>이천이십육 년 시월 십 일</strong></div>
+            <div>💰 Big: <strong>백</strong>(100) · <strong>천</strong>(1,000) · <strong>만</strong>(10,000) → 11,000원 = <strong>만 천 원</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Pure vs Sino Mini-Quiz -->
+      <div class="t-card border rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold t-text font-zh">⚡ Pure vs Sino Counter Drill · 量词快问快答</h3>
+            <p class="text-xs t-muted font-zh">Pick the right number system for each counter!</p>
+          </div>
+          <span id="num-quiz-score" class="px-3 py-1 rounded-xl t-accent-soft border text-xs font-extrabold">Score: 0 / 0</span>
+        </div>
+
+        <div id="num-quiz-box" class="p-4 rounded-2xl t-subtle border text-center space-y-3">
+          <div id="num-quiz-prompt" class="font-kr text-2xl sm:text-3xl font-black t-text">개</div>
+          <div id="num-quiz-meaning" class="text-sm font-semibold t-muted font-zh">things · 个</div>
+          <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto pt-1">
+            <button type="button" data-action="answer-num-quiz" data-choice="pure" class="min-h-[46px] rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold shadow-xs">Pure Korean (固有)</button>
+            <button type="button" data-action="answer-num-quiz" data-choice="sino" class="min-h-[46px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-xs">Sino-Korean (汉字)</button>
+          </div>
+          <div id="num-quiz-feedback" class="text-xs sm:text-sm font-bold min-h-[20px]"></div>
+        </div>
+      </div>
+
+      <!-- Counters Reference Table -->
+      <div class="t-card border rounded-2xl p-4 shadow-xs space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold t-text font-zh">Counters Reference · 常用量词表</h3>
+        <div id="counters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 pb-4 text-center text-xs t-muted space-y-1">
+      <div class="font-semibold t-text">UJLL1093 / EJLL1093 — Introduction to Korean</div>
+      <div>Crafted with care <span class="font-bold t-accent-text">By Zhi Wei</span> • Fast Static Web App</div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE FIXED BOTTOM NAVIGATION BAR                                    -->
+  <!-- ===================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 t-header backdrop-blur-md border-t safe-bottom">
+    <div class="grid grid-cols-5 gap-0.5 px-1 pt-1.5">
+      <button type="button" data-action="switch-tab" data-tab="study" class="nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        <span>Study</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="quiz" class="nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span>Quiz</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="cards" class="nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+        <span>Cards</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="verbs" class="nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+        <span>Verbs</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="numbers" class="nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" /></svg>
+        <span>Numbers</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: THEME SWITCHER (6 THEMES)                                    -->
+  <!-- ===================================================================== -->
+  <div id="theme-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="t-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold t-text font-zh">Choose Theme · 选择主题</h3>
+          <p class="text-xs t-muted">Saved automatically on this device</p>
+        </div>
+        <button type="button" data-action="close-modals" class="min-w-[40px] min-h-[40px] rounded-xl t-subtle t-muted flex items-center justify-center">✕</button>
+      </div>
+      <div id="theme-options-grid" class="grid grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: AUDIO SETTINGS (HD ONLINE 1.0x + AUTO YUNA FALLBACK)         -->
+  <!-- ===================================================================== -->
+  <div id="audio-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="t-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold t-text font-zh">Korean Voice · 韩语发音设置</h3>
+          <p id="audio-status-badge" class="text-xs font-semibold text-emerald-600 mt-0.5">● HD Online ready (Auto-fallback: Yuna)</p>
+        </div>
+        <button type="button" data-action="close-modals" class="min-w-[40px] min-h-[40px] rounded-xl t-subtle t-muted flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Engine Selector -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-wider t-muted">Voice Engine</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-action="set-engine" data-engine="hd" id="engine-btn-hd" class="min-h-[48px] p-2.5 rounded-xl border text-left transition-all">
+            <div class="text-xs font-extrabold">HD Online</div>
+            <div class="text-[10px] opacity-75">Authentic · Auto-fallback</div>
+          </button>
+          <button type="button" data-action="set-engine" data-engine="native" id="engine-btn-native" class="min-h-[48px] p-2.5 rounded-xl border text-left transition-all">
+            <div class="text-xs font-extrabold">Device TTS</div>
+            <div class="text-[10px] opacity-75">Offline · Yuna / Neural</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Native Voice Picker -->
+      <div class="space-y-1.5">
+        <label for="native-voice-select" class="text-xs font-bold uppercase tracking-wider t-muted block">Offline / Fallback Voice</label>
+        <select id="native-voice-select" class="w-full min-h-[42px] px-3 rounded-xl t-subtle border text-xs font-semibold t-text"></select>
+      </div>
+
+      <!-- Speed Selector -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-wider t-muted">Playback Speed</div>
+        <div class="grid grid-cols-3 gap-2" id="speed-buttons">
+          <button type="button" data-action="set-speed" data-speed="0.8" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">0.8x Slow</button>
+          <button type="button" data-action="set-speed" data-speed="0.9" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">0.9x Clear</button>
+          <button type="button" data-action="set-speed" data-speed="1.0" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">1.0x Natural</button>
+          <button type="button" data-action="set-speed" data-speed="1.15" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">1.15x Crisp</button>
+          <button type="button" data-action="set-speed" data-speed="1.3" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">1.3x Fast</button>
+          <button type="button" data-action="set-speed" data-speed="1.5" class="speed-btn min-h-[40px] rounded-xl border text-xs font-bold">1.5x Turbo</button>
+        </div>
+      </div>
+
+      <!-- Auto-play on Flashcards -->
+      <label class="flex items-center justify-between p-3 rounded-xl t-subtle border cursor-pointer">
+        <span class="text-xs font-bold t-text">Auto-play audio on 3D Flashcards</span>
+        <input id="autoplay-check" type="checkbox" class="w-4 h-4 accent-indigo-600" />
+      </label>
+
+      <button type="button" data-action="test-voice" class="w-full min-h-[46px] rounded-xl t-accent-bg text-sm font-bold shadow-xs">
+        🔊 Test Korean Voice (안녕하세요)
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SYNC / BACKUP JSON                                           -->
+  <!-- ===================================================================== -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="t-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold t-text font-zh">Sync &amp; Backup · 备份与同步</h3>
+          <p class="text-xs t-muted">Move mastered &amp; starred words between phone and PC</p>
+        </div>
+        <button type="button" data-action="close-modals" class="min-w-[40px] min-h-[40px] rounded-xl t-subtle t-muted flex items-center justify-center">✕</button>
+      </div>
+
+      <textarea id="backup-json-area" rows="5" class="w-full p-3 rounded-xl t-subtle border font-mono text-[11px] t-text focus:outline-none" placeholder="Paste backup JSON here to restore..."></textarea>
+
+      <div class="flex gap-2">
+        <button type="button" data-action="copy-backup" class="flex-1 min-h-[44px] py-2.5 rounded-xl t-accent-bg text-sm font-semibold">Copy Backup</button>
+        <button type="button" data-action="restore-backup" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Restore JSON</button>
+      </div>
+      <div class="flex items-center justify-between pt-1 border-t t-border">
+        <span id="backup-feedback" class="text-xs font-semibold t-muted"></span>
+        <button type="button" data-action="arm-reset" id="btn-reset-progress" class="min-h-[38px] px-3.5 rounded-xl bg-rose-500/15 text-rose-600 border border-rose-500/30 text-xs font-bold">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: BILINGUAL QUICK GUIDE / 使用指南                              -->
+  <!-- ===================================================================== -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="t-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full t-accent-soft border text-[11px] font-bold mb-1">
+            <span>👋 Welcome · 欢迎使用</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold t-text font-zh">Quick Guide · 使用指南</h3>
+          <p class="text-xs t-muted mt-0.5 font-zh">UJLL1093 / EJLL1093 Final Exam Study Tool — By Zhi Wei</p>
+        </div>
+        <button type="button" data-action="close-guide" class="min-w-[40px] min-h-[40px] rounded-xl t-subtle t-muted flex items-center justify-center shrink-0">✕</button>
+      </div>
+
+      <!-- Top Bar Buttons Explained -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider t-muted font-zh">Top Bar Controls · 顶部快捷按钮</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl t-subtle border space-y-0.5">
+            <div class="font-bold t-text font-zh">🌐 EN+中文 (Lang)</div>
+            <div class="text-[11px] t-muted font-zh">Switch EN / 中文 / Both<br/>切换英文、中文或双语</div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border space-y-0.5">
+            <div class="font-bold t-text font-zh">🎨 Theme (主题)</div>
+            <div class="text-[11px] t-muted font-zh">6 eye-care color themes<br/>6种护眼主题配色</div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border space-y-0.5">
+            <div class="font-bold t-text font-zh">🔊 Voice (发音)</div>
+            <div class="text-[11px] t-muted font-zh">HD Korean audio &amp; speed<br/>高清韩语发音与语速</div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border space-y-0.5">
+            <div class="font-bold t-text font-zh">💾 Sync (同步备份)</div>
+            <div class="text-[11px] t-muted font-zh">Save / transfer progress<br/>备份或跨设备同步进度</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Study Modes Explained -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider t-muted font-zh">5 Study Modes · 五大复习模式</div>
+        <div class="space-y-1.5 text-xs">
+          <div class="p-2.5 rounded-xl t-subtle border flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">📖</span>
+            <div class="font-zh">
+              <span class="font-bold t-text">Study (词汇):</span>
+              <span class="t-muted"> Search, tap 🔊 to listen, ★ Star hard words &amp; Mark Known. / 搜索词汇、听发音、收藏难点与标记已掌握。</span>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">✅</span>
+            <div class="font-zh">
+              <span class="font-bold t-text">Quiz (测验):</span>
+              <span class="t-muted"> Multiple Choice (MCQ) &amp; Active Recall drills. / 选择题与主动回忆测试。</span>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">🃏</span>
+            <div class="font-zh">
+              <span class="font-bold t-text">Cards (3D闪卡):</span>
+              <span class="t-muted"> Tap to flip, swipe left/right (Space/Arrows on PC). / 点击翻转，左右滑动切卡。</span>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">✍️</span>
+            <div class="font-zh">
+              <span class="font-bold t-text">Verbs (动词三形态):</span>
+              <span class="t-muted"> Section B Reference, Tap-to-Reveal &amp; Type Check. / Section B 动词三形态复习与拼写检查。</span>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl t-subtle border flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">🔢</span>
+            <div class="font-zh">
+              <span class="font-bold t-text">Numbers (数字量词):</span>
+              <span class="t-muted"> Pure vs Sino-Korean quiz, Date &amp; Price rules. / 固有数与汉字数量词测验及日期价格规则。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer: Optional Mute + CTA -->
+      <div class="pt-2 border-t t-border space-y-3">
+        <label class="flex items-center gap-2 text-xs t-muted cursor-pointer select-none font-zh">
+          <input id="guide-mute-check" type="checkbox" class="w-4 h-4 rounded accent-indigo-600" />
+          <span>Don't show automatically next time · 下次不再自动弹出</span>
+        </label>
+        <button type="button" data-action="close-guide" class="w-full min-h-[46px] py-3 rounded-xl t-accent-bg font-bold text-sm shadow-sm font-zh">
+          Start Studying · 开始学习 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Container -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CATEGORIES & THEMES METADATA
+    // =========================================================================
+    const THEMES = [
+      { id: 'light', name: 'Clean Light', zh: '极简白', dot: '#4f46e5', bg: '#f8fafc' },
+      { id: 'dark', name: 'Midnight Dark', zh: '午夜黑', dot: '#6366f1', bg: '#0b1120' },
+      { id: 'sakura', name: 'Seoul Sakura', zh: '首尔樱', dot: '#ec4899', bg: '#fff5f7' },
+      { id: 'matcha', name: 'Matcha Study', zh: '抹茶绿', dot: '#16a34a', bg: '#f3f7f2' },
+      { id: 'navy', name: 'Hanbok Navy', zh: '韩服蓝', dot: '#38bdf8', bg: '#0c172b' },
+      { id: 'paper', name: 'Warm Paper', zh: '暖纸黄', dot: '#d97706', bg: '#f7f3eb' },
+    ];
+
+    const CATEGORIES = [
+      { id: 'people', label: 'People & Family', zh: '人物与家庭', border: 'border-l-pink-500' },
+      { id: 'questions', label: 'Questions & Pronouns', zh: '疑问词与代词', border: 'border-l-fuchsia-500' },
+      { id: 'places', label: 'Places', zh: '地点', border: 'border-l-orange-500' },
+      { id: 'countries', label: 'Countries & Languages', zh: '国家与语言', border: 'border-l-indigo-500' },
+      { id: 'food', label: 'Food & Drink', zh: '食物与饮料', border: 'border-l-rose-500' },
+      { id: 'things', label: 'Things & Clothes', zh: '物品与衣物', border: 'border-l-sky-500' },
+      { id: 'animals', label: 'Animals', zh: '动物', border: 'border-l-lime-500' },
+      { id: 'activity', label: 'Activity Nouns', zh: '活动名词', border: 'border-l-amber-500' },
+      { id: 'time', label: 'Time Words', zh: '时间表达', border: 'border-l-cyan-500' },
+      { id: 'months', label: 'Months & Days', zh: '月份与星期', border: 'border-l-teal-500' },
+      { id: 'numbers', label: 'Numbers', zh: '数字', border: 'border-l-blue-500' },
+      { id: 'counters', label: 'Counters', zh: '量词', border: 'border-l-violet-500' },
+      { id: 'verbs', label: 'Action Words', zh: '动词', border: 'border-l-emerald-500' },
+      { id: 'phrases', label: 'Useful Phrases', zh: '常用短语', border: 'border-l-purple-500' },
+    ];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+
+    // =========================================================================
+    // 2. COMPLETE VOCABULARY DATASET (173 ITEMS FROM ALL 7 EXAM SHEETS)
+    // =========================================================================
+    const VOCAB = [
+      // --- PEOPLE & FAMILY (14) ---
+      { id: 'pe1', cat: 'people', kr: '선생님', my: 'son-seng-nim', en: 'teacher', zh: '老师' },
+      { id: 'pe2', cat: 'people', kr: '학생', my: 'hak-seng', en: 'student', zh: '学生' },
+      { id: 'pe3', cat: 'people', kr: '사람', my: 'sa-ram', en: 'person', zh: '人' },
+      { id: 'pe4', cat: 'people', kr: '친구', my: 'chin-gu', en: 'friend', zh: '朋友' },
+      { id: 'pe5', cat: 'people', kr: '언니', my: 'on-ni', en: 'older sister (female speaker)', zh: '姐姐（女生称呼）' },
+      { id: 'pe6', cat: 'people', kr: '오빠', my: 'o-ppa', en: 'older brother (female speaker)', zh: '哥哥（女生称呼）' },
+      { id: 'pe7', cat: 'people', kr: '여동생', my: 'yo-dong-seng', en: 'younger sister', zh: '妹妹' },
+      { id: 'pe8', cat: 'people', kr: '남동생', my: 'nam-dong-seng', en: 'younger brother', zh: '弟弟' },
+      { id: 'pe9', cat: 'people', kr: '아버지', my: 'a-bo-ji', en: 'father', zh: '爸爸 / 父亲' },
+      { id: 'pe10', cat: 'people', kr: '분', my: 'bun', en: 'person (honorific)', zh: '位（敬语）', note: '저분, 그 분 = that person / 那位' },
+      { id: 'pe11', cat: 'people', kr: '씨', my: 'ssi', en: 'Mr. / Ms. (after a name)', zh: '先生 / 女士（名字后）', note: '민수 씨 (min-su ssi)' },
+      { id: 'pe12', cat: 'people', kr: '저 / 제', my: 'jo / je', en: 'I / my (humble)', zh: '我 / 我的（谦称）' },
+      { id: 'pe13', cat: 'people', kr: '우리', my: 'u-ri', en: 'we, our', zh: '我们 / 我们的' },
+      { id: 'pe14', cat: 'people', kr: '이름', my: 'i-rem', en: 'name', zh: '名字' },
+
+      // --- QUESTION WORDS & PRONOUNS (12) ---
+      { id: 'q1', cat: 'questions', kr: '무엇 / 뭐', my: 'mu-ot / mwo', en: 'what', zh: '什么' },
+      { id: 'q2', cat: 'questions', kr: '누구', my: 'nu-gu', en: 'who', zh: '谁' },
+      { id: 'q3', cat: 'questions', kr: '어디', my: 'o-di', en: 'where', zh: '哪里' },
+      { id: 'q4', cat: 'questions', kr: '언제', my: 'on-je', en: 'when', zh: '什么时候' },
+      { id: 'q5', cat: 'questions', kr: '몇', my: 'myot', en: 'how many', zh: '几 / 多少' },
+      { id: 'q6', cat: 'questions', kr: '어느', my: 'o-ne', en: 'which', zh: '哪一个', note: '어느 나라 = which country / 哪个国家' },
+      { id: 'q7', cat: 'questions', kr: '며칠', my: 'myo-chil', en: 'which day of the month', zh: '几号' },
+      { id: 'q8', cat: 'questions', kr: '몇 월 며칠', my: 'myo-dwol myo-chil', en: 'what month and day', zh: '几月几号' },
+      { id: 'q9', cat: 'questions', kr: '이것', my: 'i-got', en: 'this', zh: '这个' },
+      { id: 'q10', cat: 'questions', kr: '그것', my: 'ge-got', en: 'that', zh: '那个' },
+      { id: 'q11', cat: 'questions', kr: '저것', my: 'jo-got', en: 'that over there', zh: '那边那个' },
+      { id: 'q12', cat: 'questions', kr: '거기', my: 'go-gi', en: 'there', zh: '那里' },
+
+      // --- PLACES (12) ---
+      { id: 'pl1', cat: 'places', kr: '식당', my: 'sik-dang', en: 'restaurant', zh: '餐厅 / 食堂' },
+      { id: 'pl2', cat: 'places', kr: '병원', my: 'byong-won', en: 'hospital', zh: '医院' },
+      { id: 'pl3', cat: 'places', kr: '학교', my: 'hak-gyo', en: 'school', zh: '学校' },
+      { id: 'pl4', cat: 'places', kr: '대학교', my: 'de-hak-gyo', en: 'university', zh: '大学' },
+      { id: 'pl5', cat: 'places', kr: '회사', my: 'hwe-sa', en: 'company', zh: '公司' },
+      { id: 'pl6', cat: 'places', kr: '서점', my: 'so-jom', en: 'bookstore', zh: '书店' },
+      { id: 'pl7', cat: 'places', kr: '시장', my: 'si-jang', en: 'market', zh: '市场' },
+      { id: 'pl8', cat: 'places', kr: '영화관', my: 'yong-hwa-gwan', en: 'cinema', zh: '电影院' },
+      { id: 'pl9', cat: 'places', kr: '커피숍', my: 'ko-pi-syop', en: 'coffee shop', zh: '咖啡店' },
+      { id: 'pl10', cat: 'places', kr: '백화점', my: 'bek-hwa-jom', en: 'department store', zh: '百货商店' },
+      { id: 'pl11', cat: 'places', kr: '도서관', my: 'do-so-gwan', en: 'library', zh: '图书馆' },
+      { id: 'pl12', cat: 'places', kr: '화장실', my: 'hwa-jang-sil', en: 'toilet / restroom', zh: '洗手间 / 厕所' },
+
+      // --- COUNTRIES & LANGUAGES (11) ---
+      { id: 'c1', cat: 'countries', kr: '한국', my: 'han-guk', en: 'Korea', zh: '韩国' },
+      { id: 'c2', cat: 'countries', kr: '중국', my: 'jung-guk', en: 'China', zh: '中国' },
+      { id: 'c3', cat: 'countries', kr: '인도', my: 'in-do', en: 'India', zh: '印度' },
+      { id: 'c4', cat: 'countries', kr: '나라', my: 'na-ra', en: 'country', zh: '国家', note: '어느 나라 사람 = person from which country' },
+      { id: 'c5', cat: 'countries', kr: '말레이시아', my: 'mal-le-i-si-a', en: 'Malaysia', zh: '马来西亚' },
+      { id: 'c6', cat: 'countries', kr: '일본', my: 'il-bon', en: 'Japan', zh: '日本' },
+      { id: 'c7', cat: 'countries', kr: '미국', my: 'mi-guk', en: 'USA', zh: '美国' },
+      { id: 'c8', cat: 'countries', kr: '한국어', my: 'han-gu-go', en: 'Korean language', zh: '韩语' },
+      { id: 'c9', cat: 'countries', kr: '중국어', my: 'jung-gu-go', en: 'Chinese language', zh: '中文 / 汉语' },
+      { id: 'c10', cat: 'countries', kr: '영어', my: 'yong-o', en: 'English language', zh: '英语' },
+      { id: 'c11', cat: 'countries', kr: '일본어', my: 'il-bo-no', en: 'Japanese language', zh: '日语' },
+
+      // --- FOOD & DRINK (15) ---
+      { id: 'f1', cat: 'food', kr: '밥', my: 'bap', en: 'rice, meal', zh: '米饭 / 饭' },
+      { id: 'f2', cat: 'food', kr: '김밥', my: 'kim-bap', en: 'gimbap', zh: '紫菜包饭' },
+      { id: 'f3', cat: 'food', kr: '빵', my: 'ppang', en: 'bread', zh: '面包' },
+      { id: 'f4', cat: 'food', kr: '주스', my: 'ju-se', en: 'juice', zh: '果汁' },
+      { id: 'f5', cat: 'food', kr: '우유', my: 'u-yu', en: 'milk', zh: '牛奶' },
+      { id: 'f6', cat: 'food', kr: '바나나', my: 'ba-na-na', en: 'banana', zh: '香蕉' },
+      { id: 'f7', cat: 'food', kr: '딸기', my: 'ttal-gi', en: 'strawberry', zh: '草莓' },
+      { id: 'f8', cat: 'food', kr: '토마토', my: 'to-ma-to', en: 'tomato', zh: '番茄 / 西红柿' },
+      { id: 'f9', cat: 'food', kr: '라면', my: 'ra-myon', en: 'ramyeon (instant noodles)', zh: '拉面 / 泡面' },
+      { id: 'f10', cat: 'food', kr: '비빔밥', my: 'bi-bim-bap', en: 'bibimbap', zh: '石锅拌饭' },
+      { id: 'f11', cat: 'food', kr: '커피', my: 'ko-pi', en: 'coffee', zh: '咖啡' },
+      { id: 'f12', cat: 'food', kr: '녹차', my: 'nok-cha', en: 'green tea', zh: '绿茶' },
+      { id: 'f13', cat: 'food', kr: '사과', my: 'sa-gwa', en: 'apple', zh: '苹果' },
+      { id: 'f14', cat: 'food', kr: '포도', my: 'po-do', en: 'grapes', zh: '葡萄' },
+      { id: 'f15', cat: 'food', kr: '수박', my: 'su-bak', en: 'watermelon', zh: '西瓜' },
+
+      // --- THINGS & CLOTHES (8) ---
+      { id: 'th1', cat: 'things', kr: '가방', my: 'ga-bang', en: 'bag', zh: '包 / 书包' },
+      { id: 'th2', cat: 'things', kr: '의자', my: 'wi-ja', en: 'chair', zh: '椅子' },
+      { id: 'th3', cat: 'things', kr: '시계', my: 'si-gye', en: 'clock, watch', zh: '时钟 / 手表' },
+      { id: 'th4', cat: 'things', kr: '우산', my: 'u-san', en: 'umbrella', zh: '雨伞' },
+      { id: 'th5', cat: 'things', kr: '공책', my: 'gong-chek', en: 'notebook', zh: '笔记本' },
+      { id: 'th6', cat: 'things', kr: '책', my: 'chek', en: 'book', zh: '书' },
+      { id: 'th7', cat: 'things', kr: '구두', my: 'gu-du', en: '(dress) shoes', zh: '皮鞋' },
+      { id: 'th8', cat: 'things', kr: '옷', my: 'ot', en: 'clothes', zh: '衣服' },
+
+      // --- ANIMALS (3) ---
+      { id: 'an1', cat: 'animals', kr: '고양이', my: 'go-yang-i', en: 'cat', zh: '猫' },
+      { id: 'an2', cat: 'animals', kr: '코끼리', my: 'ko-kki-ri', en: 'elephant', zh: '大象' },
+      { id: 'an3', cat: 'animals', kr: '곰', my: 'gom', en: 'bear', zh: '熊' },
+
+      // --- ACTIVITY NOUNS (5) ---
+      { id: 'ac1', cat: 'activity', kr: '태권도', my: 'te-kwon-do', en: 'taekwondo', zh: '跆拳道', note: '태권도를 해요 (do taekwondo)' },
+      { id: 'ac2', cat: 'activity', kr: '사진', my: 'sa-jin', en: 'photo', zh: '照片', note: '사진을 찍어요 (take a photo)' },
+      { id: 'ac3', cat: 'activity', kr: '뉴스', my: 'nyu-se', en: 'news', zh: '新闻', note: '뉴스를 봐요 (watch news)' },
+      { id: 'ac4', cat: 'activity', kr: '영화', my: 'yong-hwa', en: 'movie', zh: '电影', note: '영화를 봐요 / 좋아해요' },
+      { id: 'ac5', cat: 'activity', kr: '노래', my: 'no-re', en: 'song', zh: '歌 / 歌曲', note: '노래를 해요 (sing a song)' },
+
+      // --- TIME WORDS & UNITS (16) ---
+      { id: 'tm1', cat: 'time', kr: '그저께', my: 'ge-jo-kke', en: 'the day before yesterday', zh: '前天' },
+      { id: 'tm2', cat: 'time', kr: '어제', my: 'o-je', en: 'yesterday', zh: '昨天' },
+      { id: 'tm3', cat: 'time', kr: '오늘', my: 'o-nel', en: 'today', zh: '今天' },
+      { id: 'tm4', cat: 'time', kr: '내일', my: 'ne-il', en: 'tomorrow', zh: '明天' },
+      { id: 'tm5', cat: 'time', kr: '모래', my: 'mo-re', en: 'the day after tomorrow', zh: '后天', note: 'Standard spelling is 모레 (sheet prints 모래)' },
+      { id: 'tm6', cat: 'time', kr: '지금', my: 'ji-gem', en: 'now', zh: '现在' },
+      { id: 'tm7', cat: 'time', kr: '오전', my: 'o-jon', en: 'a.m. (morning)', zh: '上午' },
+      { id: 'tm8', cat: 'time', kr: '오후', my: 'o-hu', en: 'p.m. (afternoon)', zh: '下午', note: '오후 한 시 = 1 p.m.' },
+      { id: 'tm9', cat: 'time', kr: '주말', my: 'ju-mal', en: 'weekend', zh: '周末' },
+      { id: 'tm10', cat: 'time', kr: '주', my: 'ju', en: 'week', zh: '周 / 星期' },
+      { id: 'tm11', cat: 'time', kr: '지난', my: 'ji-nan', en: 'last (past)', zh: '上个 / 过去的', note: '지난 금요일, 지난 주말' },
+      { id: 'tm12', cat: 'time', kr: '다음', my: 'da-em', en: 'next', zh: '下个', note: '다음 주 일요일' },
+      { id: 'tm13', cat: 'time', kr: '생일', my: 'seng-il', en: 'birthday', zh: '生日' },
+      { id: 'tm14', cat: 'time', kr: '시', my: 'si', en: "o'clock", zh: '点（钟点）' },
+      { id: 'tm15', cat: 'time', kr: '시간', my: 'si-gan', en: 'hour(s), duration', zh: '小时（时长）' },
+      { id: 'tm16', cat: 'time', kr: '분', my: 'bun', en: 'minute(s)', zh: '分钟' },
+
+      // --- MONTHS & DAYS (19) ---
+      { id: 'm1', cat: 'months', kr: '일월', my: 'i-rwol', en: 'January', zh: '一月' },
+      { id: 'm2', cat: 'months', kr: '이월', my: 'i-wol', en: 'February', zh: '二月' },
+      { id: 'm3', cat: 'months', kr: '삼월', my: 'sa-mwol', en: 'March', zh: '三月' },
+      { id: 'm4', cat: 'months', kr: '사월', my: 'sa-wol', en: 'April', zh: '四月' },
+      { id: 'm5', cat: 'months', kr: '오월', my: 'o-wol', en: 'May', zh: '五月' },
+      { id: 'm6', cat: 'months', kr: '유월', my: 'yu-wol', en: 'June (irregular)', zh: '六月（不规则）', note: 'Not 육월! Drop ㄱ → 유월' },
+      { id: 'm7', cat: 'months', kr: '칠월', my: 'chi-rwol', en: 'July', zh: '七月' },
+      { id: 'm8', cat: 'months', kr: '팔월', my: 'pa-rwol', en: 'August', zh: '八月' },
+      { id: 'm9', cat: 'months', kr: '구월', my: 'gu-wol', en: 'September', zh: '九月' },
+      { id: 'm10', cat: 'months', kr: '시월', my: 'si-wol', en: 'October (irregular)', zh: '十月（不规则）', note: 'Not 십월! Drop ㅂ → 시월' },
+      { id: 'm11', cat: 'months', kr: '십일월', my: 'si-bi-rwol', en: 'November', zh: '十一月' },
+      { id: 'm12', cat: 'months', kr: '십이월', my: 'si-bi-wol', en: 'December', zh: '十二月' },
+      { id: 'd1', cat: 'months', kr: '월요일', my: 'wo-ryo-il', en: 'Monday', zh: '星期一' },
+      { id: 'd2', cat: 'months', kr: '화요일', my: 'hwa-yo-il', en: 'Tuesday', zh: '星期二' },
+      { id: 'd3', cat: 'months', kr: '수요일', my: 'su-yo-il', en: 'Wednesday', zh: '星期三' },
+      { id: 'd4', cat: 'months', kr: '목요일', my: 'mo-gyo-il', en: 'Thursday', zh: '星期四' },
+      { id: 'd5', cat: 'months', kr: '금요일', my: 'ge-myo-il', en: 'Friday', zh: '星期五' },
+      { id: 'd6', cat: 'months', kr: '토요일', my: 'to-yo-il', en: 'Saturday', zh: '星期六' },
+      { id: 'd7', cat: 'months', kr: '일요일', my: 'i-ryo-il', en: 'Sunday', zh: '星期日' },
+
+      // --- NUMBERS (19) ---
+      { id: 'n1', cat: 'numbers', kr: '일 / 하나 (한)', my: 'il / ha-na (han)', en: '1 (Sino / Pure)', zh: '一 (汉字 / 固有)' },
+      { id: 'n2', cat: 'numbers', kr: '이 / 둘 (두)', my: 'i / dul (du)', en: '2 (Sino / Pure)', zh: '二 (汉字 / 固有)' },
+      { id: 'n3', cat: 'numbers', kr: '삼 / 셋 (세)', my: 'sam / set (se)', en: '3 (Sino / Pure)', zh: '三 (汉字 / 固有)' },
+      { id: 'n4', cat: 'numbers', kr: '사 / 넷 (네)', my: 'sa / net (ne)', en: '4 (Sino / Pure)', zh: '四 (汉字 / 固有)' },
+      { id: 'n5', cat: 'numbers', kr: '오 / 다섯', my: 'o / da-sot', en: '5 (Sino / Pure)', zh: '五 (汉字 / 固有)' },
+      { id: 'n6', cat: 'numbers', kr: '육 / 여섯', my: 'yuk / yo-sot', en: '6 (Sino / Pure)', zh: '六 (汉字 / 固有)' },
+      { id: 'n7', cat: 'numbers', kr: '칠 / 일곱', my: 'chil / il-gop', en: '7 (Sino / Pure)', zh: '七 (汉字 / 固有)' },
+      { id: 'n8', cat: 'numbers', kr: '팔 / 여덟', my: 'pal / yo-dol', en: '8 (Sino / Pure)', zh: '八 (汉字 / 固有)' },
+      { id: 'n9', cat: 'numbers', kr: '구 / 아홉', my: 'gu / a-hop', en: '9 (Sino / Pure)', zh: '九 (汉字 / 固有)' },
+      { id: 'n10', cat: 'numbers', kr: '십 / 열', my: 'sip / yol', en: '10 (Sino / Pure)', zh: '十 (汉字 / 固有)' },
+      { id: 'n11', cat: 'numbers', kr: '십일 / 열하나 (열한)', my: 'si-bil / yo-ra-na', en: '11 (Sino / Pure)', zh: '十一 (汉字 / 固有)' },
+      { id: 'n12', cat: 'numbers', kr: '십이 / 열둘 (열두)', my: 'si-bi / yol-dul', en: '12 (Sino / Pure)', zh: '十二 (汉字 / 固有)' },
+      { id: 'n14', cat: 'numbers', kr: '십사 / 열넷 (열네)', my: 'sip-sa / yol-let', en: '14 (Sino / Pure)', zh: '十四 (汉字 / 固有)' },
+      { id: 'n20', cat: 'numbers', kr: '이십 / 스물 (스무)', my: 'i-sip / se-mul (se-mu)', en: '20 (Sino / Pure)', zh: '二十 (汉字 / 固有)' },
+      { id: 'n21', cat: 'numbers', kr: '이십일 / 스물하나 (스물한)', my: 'i-si-bil / se-mul-ha-na', en: '21 (Sino / Pure)', zh: '二十一 (汉字 / 固有)' },
+      { id: 'n22', cat: 'numbers', kr: '이십이 / 스물둘 (스물두)', my: 'i-si-bi / se-mul-dul', en: '22 (Sino / Pure)', zh: '二十二 (汉字 / 固有)' },
+      { id: 'n23', cat: 'numbers', kr: '이십삼 / 스물셋 (스물세)', my: 'i-sip-sam / se-mul-set', en: '23 (Sino / Pure)', zh: '二十三 (汉字 / 固有)' },
+      { id: 'n100', cat: 'numbers', kr: '백', my: 'bek', en: '100 (Sino-Korean)', zh: '百 (汉字数)' },
+      { id: 'n1000', cat: 'numbers', kr: '천 / 만', my: 'chon / man', en: '1,000 / 10,000 (Sino)', zh: '千 / 万 (汉字数)', note: '11,000 won = 만 천 원' },
+
+      // --- COUNTERS (11) ---
+      { id: 'ct1', cat: 'counters', kr: '개', my: 'ge', en: 'counter: things (Pure)', zh: '量词：个（固有数）', note: '사과 한 개 (1 apple)' },
+      { id: 'ct2', cat: 'counters', kr: '마리', my: 'ma-ri', en: 'counter: animals (Pure)', zh: '量词：只（固有数）', note: '고양이 다섯 마리 (5 cats)' },
+      { id: 'ct3', cat: 'counters', kr: '권', my: 'gwon', en: 'counter: books (Pure)', zh: '量词：本（固有数）', note: '책 여섯 권 (6 books)' },
+      { id: 'ct4', cat: 'counters', kr: '분 (사람)', my: 'bun', en: 'counter: people honorific (Pure)', zh: '量词：位/敬语（固有数）', note: '선생님 스물세 분' },
+      { id: 'ct5', cat: 'counters', kr: '명', my: 'myong', en: 'counter: people plain (Pure)', zh: '量词：名/人（固有数）', note: '학생 세 명 (3 students)' },
+      { id: 'ct6', cat: 'counters', kr: '살', my: 'sal', en: 'counter: age (Pure)', zh: '量词：岁（固有数）', note: '스무 살, 스물두 살' },
+      { id: 'ct7', cat: 'counters', kr: '시 (시간)', my: 'si', en: "counter: o'clock (Pure)", zh: '量词：点钟（固有数）', note: '열두 시, 한 시' },
+      { id: 'ct8', cat: 'counters', kr: '시간 (동안)', my: 'si-gan', en: 'counter: hours duration (Pure)', zh: '量词：小时（固有数）', note: '세 시간 (3 hours)' },
+      { id: 'ct9', cat: 'counters', kr: '분 (시간)', my: 'bun', en: 'counter: minutes (Sino)', zh: '量词：分钟（汉字数）', note: '십오 분, 삼십 분' },
+      { id: 'ct10', cat: 'counters', kr: '원', my: 'won', en: 'counter: won / money (Sino)', zh: '量词：韩元（汉字数）', note: '백 원, 만 천 원' },
+      { id: 'ct11', cat: 'counters', kr: '월 / 일 / 년', my: 'wol / il / nyon', en: 'month / day / year (Sino)', zh: '月 / 日 / 年（汉字数）', note: '이천이십육 년 시월 십 일' },
+
+      // --- ACTION WORDS / VERBS (17) ---
+      { id: 'v1', cat: 'verbs', kr: '가다', my: 'ga-da', en: 'go', zh: '去', note: '가요 · 갑니다 · 가십니다' },
+      { id: 'v2', cat: 'verbs', kr: '오다', my: 'o-da', en: 'come', zh: '来', note: '와요 · 옵니다 · 오십니다' },
+      { id: 'v3', cat: 'verbs', kr: '먹다', my: 'mok-da', en: 'eat', zh: '吃', note: '먹어요 · 먹습니다 · 드십니다 / 잡수십니다' },
+      { id: 'v4', cat: 'verbs', kr: '마시다', my: 'ma-si-da', en: 'drink', zh: '喝', note: '마셔요 · 마십니다 · 드십니다' },
+      { id: 'v5', cat: 'verbs', kr: '자다', my: 'ja-da', en: 'sleep', zh: '睡觉', note: '자요 · 잡니다 · 주무십니다' },
+      { id: 'v6', cat: 'verbs', kr: '좋아하다', my: 'jo-a-ha-da', en: 'like', zh: '喜欢', note: '좋아해요 · 좋아합니다 · 좋아하십니다' },
+      { id: 'v7', cat: 'verbs', kr: '사다', my: 'sa-da', en: 'buy', zh: '买', note: '사요 · 삽니다 · 사십니다' },
+      { id: 'v8', cat: 'verbs', kr: '하다', my: 'ha-da', en: 'do', zh: '做', note: '해요 · 합니다 · 하십니다' },
+      { id: 'v9', cat: 'verbs', kr: '보다', my: 'bo-da', en: 'see, watch', zh: '看', note: '봐요 · 봅니다 · 보십니다' },
+      { id: 'v10', cat: 'verbs', kr: '읽다', my: 'ik-da', en: 'read', zh: '读', note: '읽어요 · 읽습니다 · 읽으십니다' },
+      { id: 'v11', cat: 'verbs', kr: '배우다', my: 'be-u-da', en: 'learn', zh: '学习', note: '배워요 · 배웁니다 · 배우십니다' },
+      { id: 'v12', cat: 'verbs', kr: '가르치다', my: 'ga-re-chi-da', en: 'teach', zh: '教', note: '가르쳐요 · 가르칩니다 · 가르치십니다' },
+      { id: 'v13', cat: 'verbs', kr: '만나다', my: 'man-na-da', en: 'meet', zh: '见面', note: '만나요 · 만납니다 · 만나십니다' },
+      { id: 'v14', cat: 'verbs', kr: '공부하다', my: 'gong-bu-ha-da', en: 'study', zh: '学习 / 读书', note: '공부해요 · 공부합니다 · 공부하십니다' },
+      { id: 'v15', cat: 'verbs', kr: '일하다', my: 'i-ra-da', en: 'work', zh: '工作', note: '일해요 · 일합니다 · 일하십니다' },
+      { id: 'v16', cat: 'verbs', kr: '찍다', my: 'jjik-da', en: 'take (a photo)', zh: '拍（照片）', note: '찍어요 · 찍습니다 · 찍으십니다' },
+      { id: 'v17', cat: 'verbs', kr: '있다', my: 'it-da', en: 'be (at), exist, have', zh: '在 / 有', note: '있어요 · 있습니다 · 계십니다 / 있으십니다' },
+
+      // --- USEFUL PHRASES (9) ---
+      { id: 'ph1', cat: 'phrases', kr: '안녕하세요!', my: 'an-nyong-ha-se-yo', en: 'Hello!', zh: '你好！' },
+      { id: 'ph2', cat: 'phrases', kr: '좋아요!', my: 'jo-a-yo', en: 'Good! / I like it!', zh: '好！/ 喜欢！' },
+      { id: 'ph3', cat: 'phrases', kr: '안녕히 가세요', my: 'an-nyong-hi ga-se-yo', en: 'Goodbye (to person leaving)', zh: '再见（对离开的人说）' },
+      { id: 'ph4', cat: 'phrases', kr: '안녕히 계세요', my: 'an-nyong-hi gye-se-yo', en: 'Goodbye (to person staying)', zh: '再见（对留下的人说）' },
+      { id: 'ph5', cat: 'phrases', kr: '미안합니다', my: 'mi-an-ham-ni-da', en: 'I am sorry', zh: '对不起' },
+      { id: 'ph6', cat: 'phrases', kr: '괜찮습니다', my: 'gwen-chan-sem-ni-da', en: 'It is okay', zh: '没关系' },
+      { id: 'ph7', cat: 'phrases', kr: '잘 먹겠습니다', my: 'jal mo-kket-sem-ni-da', en: 'Thank you for the meal (before eating)', zh: '我开动了（饭前说）' },
+      { id: 'ph8', cat: 'phrases', kr: '잘 다녀오세요', my: 'jal da-nyo-o-se-yo', en: 'Have a safe trip (going out & coming back)', zh: '路上小心 / 平安回来' },
+      { id: 'ph9', cat: 'phrases', kr: '사랑해요', my: 'sa-rang-he-yo', en: 'I love you', zh: '我爱你' },
+    ];
+
+    // Section B Verbs 3-Forms Dataset
+    const VERB_FORMS = [
+      { dict: '가다', en: 'go', zh: '去', pres: '가요', form: '갑니다', hon: '가십니다' },
+      { dict: '오다', en: 'come', zh: '来', pres: '와요', form: '옵니다', hon: '오십니다' },
+      { dict: '먹다', en: 'eat', zh: '吃', pres: '먹어요', form: '먹습니다', hon: '드십니다 / 잡수십니다' },
+      { dict: '마시다', en: 'drink', zh: '喝', pres: '마셔요', form: '마십니다', hon: '드십니다' },
+      { dict: '자다', en: 'sleep', zh: '睡觉', pres: '자요', form: '잡니다', hon: '주무십니다' },
+      { dict: '좋아하다', en: 'like', zh: '喜欢', pres: '좋아해요', form: '좋아합니다', hon: '좋아하십니다' },
+      { dict: '사다', en: 'buy', zh: '买', pres: '사요', form: '삽니다', hon: '사십니다' },
+      { dict: '하다', en: 'do', zh: '做', pres: '해요', form: '합니다', hon: '하십니다' },
+      { dict: '보다', en: 'see, watch', zh: '看', pres: '봐요', form: '봅니다', hon: '보십니다' },
+      { dict: '읽다', en: 'read', zh: '读', pres: '읽어요', form: '읽습니다', hon: '읽으십니다' },
+      { dict: '배우다', en: 'learn', zh: '学习', pres: '배워요', form: '배웁니다', hon: '배우십니다' },
+      { dict: '가르치다', en: 'teach', zh: '教', pres: '가르쳐요', form: '가르칩니다', hon: '가르치십니다' },
+      { dict: '만나다', en: 'meet', zh: '见面', pres: '만나요', form: '만납니다', hon: '만나십니다' },
+      { dict: '공부하다', en: 'study', zh: '读书/学习', pres: '공부해요', form: '공부합니다', hon: '공부하십니다' },
+      { dict: '일하다', en: 'work', zh: '工作', pres: '일해요', form: '일합니다', hon: '일하십니다' },
+      { dict: '찍다', en: 'take (photo)', zh: '拍（照）', pres: '찍어요', form: '찍습니다', hon: '찍으십니다' },
+      { dict: '있다', en: 'be (at), have', zh: '在 / 有', pres: '있어요', form: '있습니다', hon: '계십니다 / 있으십니다' },
+    ];
+
+    // Counters Reference & Mini-Quiz Data
+    const COUNTERS_DATA = [
+      { kr: '개', my: 'ge', en: 'things', zh: '个（物品）', type: 'pure', ex: '사과 한 개' },
+      { kr: '마리', my: 'ma-ri', en: 'animals', zh: '只（动物）', type: 'pure', ex: '고양이 다섯 마리' },
+      { kr: '권', my: 'gwon', en: 'books', zh: '本（书）', type: 'pure', ex: '책 여섯 권' },
+      { kr: '분', my: 'bun', en: 'people (honorific)', zh: '位（人·敬语）', type: 'pure', ex: '선생님 스물세 분' },
+      { kr: '명', my: 'myong', en: 'people (plain)', zh: '名（人）', type: 'pure', ex: '학생 세 명' },
+      { kr: '살', my: 'sal', en: 'age', zh: '岁（年龄）', type: 'pure', ex: '스무 살, 스물두 살' },
+      { kr: '시', my: 'si', en: "o'clock", zh: '点（钟点）', type: 'pure', ex: '열두 시, 한 시' },
+      { kr: '시간', my: 'si-gan', en: 'hours (duration)', zh: '小时（时长）', type: 'pure', ex: '세 시간' },
+      { kr: '분', my: 'bun', en: 'minutes', zh: '分钟', type: 'sino', ex: '십오 분, 삼십 분' },
+      { kr: '원', my: 'won', en: 'won (money)', zh: '韩元（金钱）', type: 'sino', ex: '백 원, 만 천 원' },
+      { kr: '월 / 일 / 년', my: 'wol / il / nyon', en: 'month / day / year', zh: '月 / 日 / 年', type: 'sino', ex: '이천이십육 년 시월 십 일' },
+    ];
+
+    // =========================================================================
+    // 3. STORAGE KEYS & APPLICATION STATE
+    // =========================================================================
+    const STORE = {
+      THEME: 'ujll1093_v3_theme',
+      LANG: 'ujll1093_v4_lang',
+      GUIDE_MUTED: 'ujll1093_v4_guide_muted',
+      MASTERED: 'ujll1093_v3_mastered',
+      STARRED: 'ujll1093_v3_starred',
+      ENGINE: 'ujll1093_v4_engine',
+      VOICE: 'ujll1093_v4_voice',
+      SPEED: 'ujll1093_v4_speed',
+      AUTOPLAY: 'ujll1093_v3_autoplay',
+      BEST_STREAK: 'ujll1093_v3_best_streak',
+    };
+
+    function loadSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify([...setObj]));
+      } catch {}
+    }
+
+    const state = {
+      tab: 'study',
+      theme: localStorage.getItem(STORE.THEME) || 'light',
+      lang: localStorage.getItem(STORE.LANG) || 'both',
+      masteredIds: loadSet(STORE.MASTERED),
+      starredIds: loadSet(STORE.STARRED),
+
+      // Audio defaults: HD Online @ 1.0x (auto-fallback to Yuna 1.0x)
+      engine: localStorage.getItem(STORE.ENGINE) || 'hd',
+      voiceName: localStorage.getItem(STORE.VOICE) || '',
+      speed: parseFloat(localStorage.getItem(STORE.SPEED) || '1.0') || 1.0,
+      autoplay: localStorage.getItem(STORE.AUTOPLAY) === 'true',
+
+      // Study filters
+      studySearch: '',
+      studyCat: 'all',
+      studyStatus: 'all',
+      showMalay: true,
+      showMeaning: true,
+
+      // Quiz state
+      quizMode: 'mcq',
+      quizCat: 'all',
+      mcqDir: 'kr-to-meaning',
+      mcqCurrent: null,
+      mcqOptions: [],
+      mcqAnswered: false,
+      mcqCorrect: 0,
+      mcqTotal: 0,
+      mcqStreak: 0,
+      mcqBest: parseInt(localStorage.getItem(STORE.BEST_STREAK) || '0', 10) || 0,
+      recallItems: [...VOCAB],
+      revealedRecallIds: new Set(),
+
+      // Flashcards state
+      cardCat: 'all',
+      cardDeck: [...VOCAB],
+      cardIdx: 0,
+      cardFlipped: false,
+
+      // Verbs state
+      verbMode: 'ref',
+      revealedVerbCells: new Set(),
+      verbInputs: {},
+
+      // Numbers mini-quiz
+      numQuizIdx: 0,
+      numQuizCorrect: 0,
+      numQuizTotal: 0,
+      numQuizLocked: false,
+
+      // Armed reset state
+      resetArmed: false,
+    };
+
+    // =========================================================================
+    // 4. HELPERS (TRANSLATION, ESCAPING, TOAST)
+    // =========================================================================
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtMeaning(item) {
+      if (state.lang === 'en') return item.en;
+      if (state.lang === 'zh') return item.zh;
+      return `${item.en} · ${item.zh}`;
+    }
+
+    function fmtCatLabel(cat) {
+      if (state.lang === 'en') return cat.label;
+      if (state.lang === 'zh') return cat.zh;
+      return `${cat.label} · ${cat.zh}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 1800);
+    }
+
+    // =========================================================================
+    // 5. ZERO-LAG KOREAN AUDIO ENGINE (HD ONLINE 1.0x + AUTO YUNA FALLBACK)
+    // =========================================================================
+    const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
+    let koreanVoices = [];
+    let ttsWarmed = false;
+    let activeAudioEl = null;
+    const hdAudioCache = new Map();
+
+    function rankVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      if (n.includes('yuna') && n.includes('enhanced')) return 100;
+      if (n.includes('yuna')) return 95;
+      if (n.includes('sora')) return 90;
+      if (n.includes('sunhi') || n.includes('injoon')) return 88;
+      if (n.includes('google') && n.includes('한국어')) return 85;
+      if (n.includes('neural') || n.includes('natural')) return 82;
+      if ((v.lang || '').toLowerCase().startsWith('ko')) return 60;
+      return 0;
+    }
+
+    function loadVoices() {
+      if (!hasSpeech) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      koreanVoices = all
+        .filter((v) => (v.lang || '').toLowerCase().startsWith('ko'))
+        .sort((a, b) => rankVoice(b) - rankVoice(a));
+
+      const sel = document.getElementById('native-voice-select');
+      if (sel) {
+        if (koreanVoices.length === 0) {
+          sel.innerHTML = '<option value="">System Default Korean</option>';
+        } else {
+          sel.innerHTML = koreanVoices
+            .map((v) => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`)
+            .join('');
+          if (!state.voiceName || !koreanVoices.some((v) => v.name === state.voiceName)) {
+            state.voiceName = koreanVoices[0].name;
+          }
+          sel.value = state.voiceName;
+        }
+      }
+      updateAudioUI();
+    }
+
+    // Silent warm-up on first interaction to prevent native TTS cold-start lag
+    function warmUpTTS() {
+      if (ttsWarmed || !hasSpeech) return;
+      ttsWarmed = true;
+      try {
+        const u = new SpeechSynthesisUtterance('');
+        u.volume = 0;
+        u.lang = 'ko-KR';
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+    window.addEventListener('pointerdown', warmUpTTS, { once: true, passive: true });
+    window.addEventListener('keydown', warmUpTTS, { once: true, passive: true });
+
+    function cleanForSpeech(text) {
+      return String(text || '')
+        .replace(/\([^)]*\)/g, '')
+        .split('/')[0]
+        .trim();
+    }
+
+    function speakNative(text) {
+      if (!hasSpeech) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR';
+        u.rate = state.speed;
+        const chosen = koreanVoices.find((v) => v.name === state.voiceName) || koreanVoices[0];
+        if (chosen) u.voice = chosen;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function speakKorean(rawText) {
+      const text = cleanForSpeech(rawText);
+      if (!text) return;
+
+      // Stop any active audio
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch {}
+      }
+      if (hasSpeech) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+
+      // If user chose Native OR device is offline -> instant Yuna/Native TTS
+      if (state.engine === 'native' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+        speakNative(text);
+        return;
+      }
+
+      // HD Online TTS with 1.8s timeout & automatic fallback to Yuna
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ko&client=tw-ob&q=${encodeURIComponent(text)}`;
+      let audio = hdAudioCache.get(text);
+      if (!audio) {
+        audio = new Audio();
+        audio.referrerPolicy = 'no-referrer';
+        audio.preload = 'auto';
+        audio.src = url;
+        if (hdAudioCache.size > 80) {
+          const firstKey = hdAudioCache.keys().next().value;
+          hdAudioCache.delete(firstKey);
+        }
+        hdAudioCache.set(text, audio);
+      }
+
+      activeAudioEl = audio;
+      audio.playbackRate = state.speed;
+      audio.currentTime = 0;
+
+      let settled = false;
+      const fallback = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { audio.pause(); } catch {}
+        speakNative(text);
+      };
+
+      const timer = setTimeout(fallback, 1800);
+      audio.onplaying = () => {
+        settled = true;
+        clearTimeout(timer);
+      };
+      audio.onerror = fallback;
+
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(fallback);
+      }
+    }
+
+    function updateAudioUI() {
+      const label = document.getElementById('header-audio-label');
+      if (label) {
+        const eng = state.engine === 'hd' ? 'HD' : 'Yuna';
+        label.textContent = `${eng} · ${state.speed}x`;
+      }
+
+      const hdBtn = document.getElementById('engine-btn-hd');
+      const natBtn = document.getElementById('engine-btn-native');
+      if (hdBtn && natBtn) {
+        hdBtn.className = `min-h-[48px] p-2.5 rounded-xl border text-left transition-all ${state.engine === 'hd' ? 't-accent-bg border-transparent shadow-xs' : 't-subtle t-text'}`;
+        natBtn.className = `min-h-[48px] p-2.5 rounded-xl border text-left transition-all ${state.engine === 'native' ? 't-accent-bg border-transparent shadow-xs' : 't-subtle t-text'}`;
+      }
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        const sp = parseFloat(btn.getAttribute('data-speed'));
+        const active = Math.abs(sp - state.speed) < 0.01;
+        btn.className = `speed-btn min-h-[40px] rounded-xl border text-xs font-bold transition-all ${active ? 't-accent-bg border-transparent shadow-xs' : 't-subtle t-text'}`;
+      });
+
+      const autoChk = document.getElementById('autoplay-check');
+      if (autoChk) autoChk.checked = state.autoplay;
+
+      const statusBadge = document.getElementById('audio-status-badge');
+      if (statusBadge) {
+        const online = typeof navigator === 'undefined' ? true : navigator.onLine;
+        const fallbackName = koreanVoices[0] ? koreanVoices[0].name.split(' ')[0] : 'Device TTS';
+        if (state.engine === 'hd' && online) {
+          statusBadge.textContent = `● HD Online active (Fallback: ${fallbackName})`;
+          statusBadge.className = 'text-xs font-semibold text-emerald-600 mt-0.5';
+        } else if (state.engine === 'hd' && !online) {
+          statusBadge.textContent = `● Offline — using ${fallbackName} (${state.speed}x)`;
+          statusBadge.className = 'text-xs font-semibold text-amber-600 mt-0.5';
+        } else {
+          statusBadge.textContent = `● Device TTS active (${fallbackName} · ${state.speed}x)`;
+          statusBadge.className = 'text-xs font-semibold t-accent-text mt-0.5';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. THEME & LANGUAGE UI
+    // =========================================================================
+    function applyTheme(themeId) {
+      const valid = THEMES.find((t) => t.id === themeId) || THEMES[0];
+      state.theme = valid.id;
+      document.documentElement.setAttribute('data-theme', valid.id);
+      try { localStorage.setItem(STORE.THEME, valid.id); } catch {}
+
+      const dot = document.getElementById('header-theme-dot');
+      const nameEl = document.getElementById('header-theme-name');
+      if (dot) dot.style.backgroundColor = valid.dot;
+      if (nameEl) nameEl.textContent = valid.name.split(' ')[0];
+    }
+
+    function renderThemeModal() {
+      const grid = document.getElementById('theme-options-grid');
+      if (!grid) return;
+      grid.innerHTML = THEMES.map((t) => {
+        const active = t.id === state.theme;
+        return `
+          <button
+            type="button"
+            data-action="select-theme"
+            data-theme-id="${t.id}"
+            class="min-h-[56px] p-3 rounded-2xl border-2 text-left flex items-center gap-3 transition-all ${active ? 'border-indigo-500 t-accent-soft' : 't-subtle t-border'}"
+          >
+            <span class="w-7 h-7 rounded-full border border-black/15 shrink-0 flex items-center justify-center" style="background:${t.bg}">
+              <span class="w-3.5 h-3.5 rounded-full" style="background:${t.dot}"></span>
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold t-text truncate">${t.name}</div>
+              <div class="text-[11px] t-muted font-zh">${t.zh}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateLangUI() {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const l = btn.getAttribute('data-lang');
+        const active = l === state.lang;
+        btn.className = `lang-btn min-h-[34px] px-2.5 rounded-lg text-xs font-bold transition-all font-zh ${active ? 't-accent-bg shadow-xs' : 't-muted hover:opacity-80'}`;
+      });
+      const mBtn = document.getElementById('mobile-lang-btn');
+      if (mBtn) {
+        mBtn.textContent = state.lang === 'en' ? 'EN' : state.lang === 'zh' ? '中文' : 'EN+中';
+      }
+      populateSelects();
+      renderCurrentTab();
+    }
+
+    function updateProgressUI() {
+      const total = VOCAB.length;
+      const done = state.masteredIds.size;
+      const pct = Math.round((done / total) * 100);
+      const bar = document.getElementById('mastery-bar');
+      const txt = document.getElementById('mastery-text');
+      const starTxt = document.getElementById('starred-text');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${done} / ${total} (${pct}%)`;
+      if (starTxt) starTxt.textContent = `★ ${state.starredIds.size}`;
+    }
+
+    // =========================================================================
+    // 7. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      state.tab = tab;
+      ['study', 'quiz', 'cards', 'verbs', 'numbers'].forEach((t) => {
+        const panel = document.getElementById(`panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+
+      document.querySelectorAll('.nav-tab-desktop').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.className = `nav-tab-desktop py-2.5 px-3 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 ${active ? 't-accent-bg shadow-xs' : 't-muted hover:opacity-80'}`;
+      });
+
+      document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.className = `nav-tab-mobile tap-none flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold gap-0.5 ${active ? 't-accent-text' : 't-muted'}`;
+      });
+
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (state.tab === 'study') renderStudy();
+      else if (state.tab === 'quiz') renderQuiz();
+      else if (state.tab === 'cards') renderFlashcard();
+      else if (state.tab === 'verbs') renderVerbs();
+      else if (state.tab === 'numbers') renderNumbersLab();
+    }
+
+    function populateSelects() {
+      const opts = `<option value="all">${state.lang === 'zh' ? '全部分类' : state.lang === 'en' ? 'All Categories' : 'All Categories · 全部分类'} (${VOCAB.length})</option>` +
+        CATEGORIES.map((c) => {
+          const count = VOCAB.filter((v) => v.cat === c.id).length;
+          return `<option value="${c.id}">${esc(fmtCatLabel(c))} (${count})</option>`;
+        }).join('');
+
+      const qSel = document.getElementById('quiz-cat-select');
+      const cSel = document.getElementById('card-cat-select');
+      if (qSel) { qSel.innerHTML = opts; qSel.value = state.quizCat; }
+      if (cSel) { cSel.innerHTML = opts; cSel.value = state.cardCat; }
+    }
+
+    // =========================================================================
+    // 8. PANEL 1: STUDY MODE
+    // =========================================================================
+    function renderStudy() {
+      // Status pills
+      document.querySelectorAll('.status-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-status') === state.studyStatus;
+        btn.className = `status-pill min-h-[40px] px-3 rounded-xl text-xs font-bold transition-all shrink-0 ${active ? 't-accent-bg shadow-xs' : 't-subtle border t-muted'}`;
+      });
+
+      const malayBtn = document.getElementById('btn-toggle-malay');
+      const meanBtn = document.getElementById('btn-toggle-meaning');
+      if (malayBtn) malayBtn.textContent = state.showMalay ? 'Hide Malay' : 'Show Malay';
+      if (meanBtn) meanBtn.textContent = state.showMeaning ? 'Hide Meaning' : 'Show Meaning';
+
+      // Category pills
+      const pillsEl = document.getElementById('study-category-pills');
+      if (pillsEl) {
+        const allActive = state.studyCat === 'all';
+        pillsEl.innerHTML =
+          `<button type="button" data-action="set-study-cat" data-cat="all" class="min-h-[36px] px-3 rounded-xl text-xs font-bold shrink-0 transition-all ${allActive ? 't-accent-bg shadow-xs' : 't-subtle border t-muted'}">All (${VOCAB.length})</button>` +
+          CATEGORIES.map((c) => {
+            const count = VOCAB.filter((v) => v.cat === c.id).length;
+            const active = state.studyCat === c.id;
+            return `<button type="button" data-action="set-study-cat" data-cat="${c.id}" class="min-h-[36px] px-3 rounded-xl text-xs font-bold shrink-0 font-zh transition-all ${active ? 't-accent-bg shadow-xs' : 't-subtle border t-muted'}">${esc(state.lang === 'zh' ? c.zh : c.label)} (${count})</button>`;
+          }).join('');
+      }
+
+      // Filter items
+      const q = state.studySearch.trim().toLowerCase();
+      const filtered = VOCAB.filter((item) => {
+        if (state.studyCat !== 'all' && item.cat !== state.studyCat) return false;
+        if (state.studyStatus === 'unmastered' && state.masteredIds.has(item.id)) return false;
+        if (state.studyStatus === 'starred' && !state.starredIds.has(item.id)) return false;
+        if (q) {
+          const hay = `${item.kr} ${item.my} ${item.en} ${item.zh} ${item.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countLbl = document.getElementById('study-count-label');
+      if (countLbl) countLbl.textContent = `Showing ${filtered.length} of ${VOCAB.length} items`;
+
+      const grid = document.getElementById('study-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full t-card border rounded-2xl p-8 text-center text-sm t-muted">No matching words found. Try clearing your search or filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const cat = CAT_MAP[item.cat];
+        const mastered = state.masteredIds.has(item.id);
+        const starred = state.starredIds.has(item.id);
+        return `
+          <article class="t-card border border-l-4 ${cat.border} rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3 transition-all ${mastered ? 'opacity-75' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-kr text-2xl font-black t-text tracking-tight break-words">${esc(item.kr)}</div>
+                  ${state.showMalay ? `<div class="mt-1 inline-block px-2.5 py-0.5 rounded-lg t-accent-soft text-xs font-bold">${esc(item.my)}</div>` : ''}
+                </div>
+                <button
+                  type="button"
+                  data-action="speak"
+                  data-kr="${esc(item.kr)}"
+                  class="tap-none min-w-[40px] min-h-[40px] rounded-xl t-subtle border flex items-center justify-center text-base hover:opacity-80 shrink-0"
+                  title="Listen in Korean"
+                  aria-label="Listen"
+                >🔊</button>
+              </div>
+
+              ${state.showMeaning ? `<div class="text-sm sm:text-base font-bold t-text font-zh leading-snug">${esc(fmtMeaning(item))}</div>` : `<div class="text-xs italic t-muted">Meaning hidden</div>`}
+
+              ${item.note ? `<div class="p-2 rounded-xl t-subtle text-xs t-muted font-zh">${esc(item.note)}</div>` : ''}
+            </div>
+
+            <div class="pt-2.5 border-t t-border flex items-center justify-between gap-2">
+              <button
+                type="button"
+                data-action="toggle-star"
+                data-id="${item.id}"
+                class="tap-none min-h-[36px] px-3 rounded-xl text-xs font-bold border transition-all ${starred ? 'bg-amber-500/15 text-amber-600 border-amber-500/30' : 't-subtle t-muted'}"
+              >${starred ? '★ Starred' : '☆ Star'}</button>
+
+              <button
+                type="button"
+                data-action="toggle-master"
+                data-id="${item.id}"
+                class="tap-none min-h-[36px] px-3 rounded-xl text-xs font-bold border transition-all ${mastered ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30' : 't-subtle t-muted'}"
+              >${mastered ? '✓ Known' : 'Mark Known'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. PANEL 2: QUIZ MODE (MCQ + ACTIVE RECALL)
+    // =========================================================================
+    function getQuizPool() {
+      return state.quizCat === 'all' ? VOCAB : VOCAB.filter((v) => v.cat === state.quizCat);
+    }
+
+    function nextMcqQuestion() {
+      const pool = getQuizPool();
+      if (pool.length === 0) return;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = [];
+      const fallbackPool = pool.length >= 4 ? pool : VOCAB;
+      let guard = 0;
+      while (distractors.length < 3 && guard < 100) {
+        guard++;
+        const cand = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+        if (cand.id !== target.id && !distractors.some((d) => d.id === cand.id)) {
+          distractors.push(cand);
+        }
+      }
+      const opts = [target, ...distractors].sort(() => Math.random() - 0.5);
+      state.mcqCurrent = target;
+      state.mcqOptions = opts;
+      state.mcqAnswered = false;
+    }
+
+    function renderQuiz() {
+      const isMcq = state.quizMode === 'mcq';
+      const btnMcq = document.getElementById('quiz-sub-mcq');
+      const btnRec = document.getElementById('quiz-sub-recall');
+      if (btnMcq && btnRec) {
+        btnMcq.className = `min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${isMcq ? 't-accent-bg shadow-xs' : 't-muted'}`;
+        btnRec.className = `min-h-[38px] px-3.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${!isMcq ? 't-accent-bg shadow-xs' : 't-muted'}`;
+      }
+
+      document.getElementById('mcq-stats-bar').classList.toggle('hidden', !isMcq);
+      document.getElementById('mcq-container').classList.toggle('hidden', !isMcq);
+      document.getElementById('recall-controls-bar').classList.toggle('hidden', isMcq);
+      document.getElementById('recall-list').classList.toggle('hidden', isMcq);
+
+      if (isMcq) renderMcq();
+      else renderRecall();
+    }
+
+    function renderMcq() {
+      if (!state.mcqCurrent) nextMcqQuestion();
+      const q = state.mcqCurrent;
+      if (!q) return;
+
+      document.getElementById('mcq-score').textContent = `${state.mcqCorrect} / ${state.mcqTotal}`;
+      document.getElementById('mcq-streak').textContent = String(state.mcqStreak);
+      document.getElementById('mcq-best').textContent = String(state.mcqBest);
+      document.getElementById('btn-mcq-dir').textContent = state.mcqDir === 'kr-to-meaning' ? 'KR → Meaning' : 'Meaning → KR';
+
+      const cat = CAT_MAP[q.cat];
+      const isKrPrompt = state.mcqDir === 'kr-to-meaning';
+      const container = document.getElementById('mcq-container');
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold px-3 py-1 rounded-full t-accent-soft border font-zh">${esc(fmtCatLabel(cat))}</span>
+          <button type="button" data-action="speak" data-kr="${esc(q.kr)}" class="min-w-[42px] min-h-[42px] rounded-xl t-subtle border flex items-center justify-center text-base" title="Listen">🔊</button>
+        </div>
+
+        <div class="text-center py-3 space-y-2">
+          <div class="${isKrPrompt ? 'font-kr text-4xl sm:text-5xl font-black' : 'font-zh text-2xl sm:text-3xl font-extrabold'} t-text break-words">
+            ${esc(isKrPrompt ? q.kr : fmtMeaning(q))}
+          </div>
+          ${isKrPrompt ? `<div class="text-sm font-semibold t-accent-text">${esc(q.my)}</div>` : ''}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${state.mcqOptions.map((opt) => {
+            const label = isKrPrompt ? fmtMeaning(opt) : `${opt.kr} (${opt.my})`;
+            let cls = 't-subtle border t-text hover:opacity-90';
+            if (state.mcqAnswered) {
+              if (opt.id === q.id) cls = 'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+              else if (opt.id === state.mcqPickedId) cls = 'bg-rose-600 text-white border-rose-600';
+              else cls = 't-subtle border t-muted opacity-50';
+            }
+            return `
+              <button
+                type="button"
+                data-action="pick-mcq"
+                data-id="${opt.id}"
+                ${state.mcqAnswered ? 'disabled' : ''}
+                class="min-h-[54px] p-3.5 rounded-2xl text-sm sm:text-base font-bold text-left transition-all font-zh ${cls}"
+              >${esc(label)}</button>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.mcqAnswered ? `
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm font-bold ${state.mcqPickedId === q.id ? 'text-emerald-600' : 'text-rose-600'}">
+              ${state.mcqPickedId === q.id ? '✓ Correct! 잘했어요!' : `✕ Answer: ${esc(q.kr)} (${esc(q.my)})`}
+            </div>
+            <button type="button" data-action="next-mcq" class="min-h-[44px] px-5 rounded-xl t-accent-bg text-sm font-bold shadow-xs">Next →</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderRecall() {
+      const items = state.quizCat === 'all' ? state.recallItems : state.recallItems.filter((v) => v.cat === state.quizCat);
+      const revCount = items.filter((v) => state.revealedRecallIds.has(v.id)).length;
+      document.getElementById('recall-counter').textContent = `${revCount} / ${items.length} revealed`;
+      document.getElementById('btn-toggle-all-recall').textContent = items.length > 0 && revCount === items.length ? 'Hide All' : 'Show All';
+
+      const list = document.getElementById('recall-list');
+      list.innerHTML = items.map((item, idx) => {
+        const cat = CAT_MAP[item.cat];
+        const revealed = state.revealedRecallIds.has(item.id);
+        return `
+          <div class="t-card border border-l-4 ${cat.border} rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xs font-bold t-muted w-6 text-right shrink-0">${idx + 1}.</span>
+              <div class="text-sm sm:text-base font-bold t-text font-zh">${esc(fmtMeaning(item))}</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pl-8 sm:pl-0">
+              ${revealed ? `
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl t-subtle border">
+                  <span class="font-kr text-base sm:text-lg font-black t-text">${esc(item.kr)}</span>
+                  <span class="text-xs font-bold t-accent-text">${esc(item.my)}</span>
+                  <button type="button" data-action="speak" data-kr="${esc(item.kr)}" class="min-w-[32px] min-h-[32px] rounded-lg t-card border flex items-center justify-center text-sm">🔊</button>
+                </div>
+              ` : ''}
+              <button type="button" data-action="toggle-recall" data-id="${item.id}" class="min-h-[38px] px-3.5 rounded-xl text-xs font-bold ${revealed ? 't-subtle border t-muted' : 't-accent-bg shadow-xs'}">
+                ${revealed ? 'Hide' : 'Show Answer'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. PANEL 3: 3D FLASHCARDS
+    // =========================================================================
+    function rebuildCardDeck() {
+      state.cardDeck = state.cardCat === 'all' ? [...VOCAB] : VOCAB.filter((v) => v.cat === state.cardCat);
+      state.cardIdx = 0;
+      state.cardFlipped = false;
+    }
+
+    function renderFlashcard() {
+      if (state.cardDeck.length === 0) rebuildCardDeck();
+      const item = state.cardDeck[state.cardIdx];
+      if (!item) return;
+      const cat = CAT_MAP[item.cat];
+
+      document.getElementById('card-counter').textContent = `${state.cardIdx + 1} / ${state.cardDeck.length}`;
+      document.getElementById('fc-cat-badge').textContent = fmtCatLabel(cat);
+      document.getElementById('fc-front-kr').textContent = item.kr;
+      document.getElementById('fc-front-malay').textContent = item.my;
+      document.getElementById('fc-back-meaning').textContent = fmtMeaning(item);
+      document.getElementById('fc-back-note').textContent = item.note || '';
+      document.getElementById('fc-back-kr').textContent = `${item.kr} (${item.my})`;
+
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('rotate-y-180', state.cardFlipped);
+
+      const starBtn = document.getElementById('fc-star-btn');
+      const starred = state.starredIds.has(item.id);
+      starBtn.textContent = starred ? '★' : '☆';
+      starBtn.className = `min-w-[42px] min-h-[42px] rounded-xl border flex items-center justify-center text-base ${starred ? 'bg-amber-500/15 text-amber-500 border-amber-500/30' : 't-subtle t-muted'}`;
+
+      const mBtn = document.getElementById('fc-master-btn');
+      const mastered = state.masteredIds.has(item.id);
+      mBtn.textContent = mastered ? '✓ Known (Tap to Undo)' : '✓ Mark Known';
+      mBtn.className = `min-h-[44px] px-5 rounded-xl text-sm font-bold shadow-xs ${mastered ? 'bg-emerald-600 text-white' : 't-accent-bg'}`;
+    }
+
+    // Touch swipe for flashcards
+    let touchStartX = 0;
+    const fcStage = document.getElementById('flashcard-stage');
+    if (fcStage) {
+      fcStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      fcStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 55) {
+          if (dx < 0) stepCard(1);
+          else stepCard(-1);
+        }
+      }, { passive: true });
+    }
+
+    function stepCard(delta) {
+      if (state.cardDeck.length === 0) return;
+      state.cardIdx = (state.cardIdx + delta + state.cardDeck.length) % state.cardDeck.length;
+      state.cardFlipped = false;
+      renderFlashcard();
+      if (state.autoplay) {
+        const item = state.cardDeck[state.cardIdx];
+        if (item) speakKorean(item.kr);
+      }
+    }
+
+    // =========================================================================
+    // 11. PANEL 4: SECTION B VERBS 3-FORMS LAB
+    // =========================================================================
+    function renderVerbs() {
+      ['ref', 'reveal', 'type'].forEach((m) => {
+        const btn = document.getElementById(`verb-tab-${m}`);
+        if (btn) btn.className = `min-h-[36px] px-3 rounded-lg text-xs font-bold transition-all ${state.verbMode === m ? 't-accent-bg shadow-xs' : 't-muted'}`;
+      });
+      document.getElementById('verb-type-bar').classList.toggle('hidden', state.verbMode !== 'type');
+
+      const container = document.getElementById('verbs-container');
+      container.innerHTML = VERB_FORMS.map((v, idx) => {
+        const meaning = state.lang === 'en' ? v.en : state.lang === 'zh' ? v.zh : `${v.en} · ${v.zh}`;
+        const cols = [
+          { key: 'pres', label: 'Present (아요/어요)', val: v.pres },
+          { key: 'form', label: 'Formal (ㅂ/습니다)', val: v.form },
+          { key: 'hon', label: 'Honorific (-(으)십니다)', val: v.hon },
+        ];
+
+        return `
+          <div class="t-card border rounded-2xl p-4 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-kr text-xl font-black t-text">${esc(v.dict)}</span>
+                <span class="text-xs sm:text-sm font-bold t-muted font-zh">${esc(meaning)}</span>
+              </div>
+              <button type="button" data-action="speak" data-kr="${esc(v.dict)}" class="min-w-[38px] min-h-[38px] rounded-xl t-subtle border flex items-center justify-center text-sm">🔊</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${cols.map((col) => {
+                const cellId = `${idx}_${col.key}`;
+                if (state.verbMode === 'ref') {
+                  return `
+                    <div class="p-2.5 rounded-xl t-subtle border flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-[10px] font-bold t-muted">${col.label}</div>
+                        <div class="font-kr text-sm sm:text-base font-extrabold t-text mt-0.5">${esc(col.val)}</div>
+                      </div>
+                      <button type="button" data-action="speak" data-kr="${esc(col.val)}" class="min-w-[32px] min-h-[32px] rounded-lg t-card border flex items-center justify-center text-xs shrink-0">🔊</button>
+                    </div>
+                  `;
+                }
+                if (state.verbMode === 'reveal') {
+                  const shown = state.revealedVerbCells.has(cellId);
+                  return `
+                    <button type="button" data-action="toggle-verb-cell" data-cell="${cellId}" class="p-2.5 rounded-xl border text-left transition-all ${shown ? 't-accent-soft' : 't-subtle'}">
+                      <div class="text-[10px] font-bold opacity-75">${col.label}</div>
+                      <div class="font-kr text-sm sm:text-base font-extrabold mt-0.5">${shown ? esc(col.val) : 'Tap to reveal'}</div>
+                    </button>
+                  `;
+                }
+                // Type Check mode
+                const saved = state.verbInputs[cellId] || '';
+                const status = state.verbInputs[`${cellId}_status`] || '';
+                const borderCls = status === 'ok' ? 'border-emerald-500 bg-emerald-500/10' : status === 'bad' ? 'border-rose-500 bg-rose-500/10' : 't-subtle t-border';
+                return `
+                  <div class="space-y-1">
+                    <div class="text-[10px] font-bold t-muted">${col.label}</div>
+                    <input
+                      type="text"
+                      data-verb-input="${cellId}"
+                      value="${esc(saved)}"
+                      placeholder="Type Korean..."
+                      class="w-full min-h-[40px] px-3 rounded-xl border font-kr text-sm font-bold t-text focus:outline-none ${borderCls}"
+                    />
+                    ${status === 'bad' ? `<div class="text-[11px] font-kr font-bold text-rose-600">→ ${esc(col.val)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkAllVerbs() {
+      let correct = 0;
+      let total = 0;
+      VERB_FORMS.forEach((v, idx) => {
+        ['pres', 'form', 'hon'].forEach((k) => {
+          total++;
+          const cellId = `${idx}_${k}`;
+          const typed = (state.verbInputs[cellId] || '').trim();
+          const accepted = v[k].split('/').map((s) => s.trim());
+          if (accepted.includes(typed)) {
+            state.verbInputs[`${cellId}_status`] = 'ok';
+            correct++;
+          } else {
+            state.verbInputs[`${cellId}_status`] = 'bad';
+          }
+        });
+      });
+      document.getElementById('verb-type-score').textContent = `${correct} / ${total}`;
+      renderVerbs();
+    }
+
+    // =========================================================================
+    // 12. PANEL 5: NUMBERS & COUNTERS LAB
+    // =========================================================================
+    function renderNumbersLab() {
+      const q = COUNTERS_DATA[state.numQuizIdx % COUNTERS_DATA.length];
+      document.getElementById('num-quiz-score').textContent = `Score: ${state.numQuizCorrect} / ${state.numQuizTotal}`;
+      document.getElementById('num-quiz-prompt').textContent = q.kr;
+      document.getElementById('num-quiz-meaning').textContent = `${fmtMeaning(q)} (${q.my})`;
+
+      const grid = document.getElementById('counters-grid');
+      grid.innerHTML = COUNTERS_DATA.map((c) => `
+        <div class="p-3 rounded-xl t-subtle border flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-kr text-lg font-black t-text">${esc(c.kr)}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${c.type === 'pure' ? 'bg-pink-500/15 text-pink-600' : 'bg-sky-500/15 text-sky-600'}">
+                ${c.type === 'pure' ? 'Pure · 固有' : 'Sino · 汉字'}
+              </span>
+            </div>
+            <div class="text-xs font-bold t-text font-zh mt-0.5">${esc(fmtMeaning(c))}</div>
+            <div class="text-[11px] t-muted font-kr mt-0.5">Ex: ${esc(c.ex)}</div>
+          </div>
+          <button type="button" data-action="speak" data-kr="${esc(c.ex)}" class="min-w-[38px] min-h-[38px] rounded-xl t-card border flex items-center justify-center text-sm shrink-0">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 13. MODALS & BACKUP / RESET
+    // =========================================================================
+    function openModal(id) {
+      closeModals();
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+
+      if (id === 'theme-modal') renderThemeModal();
+      if (id === 'audio-modal') updateAudioUI();
+      if (id === 'backup-modal') {
+        state.resetArmed = false;
+        const rBtn = document.getElementById('btn-reset-progress');
+        if (rBtn) rBtn.textContent = 'Reset Progress';
+        const area = document.getElementById('backup-json-area');
+        if (area) {
+          area.value = JSON.stringify({
+            mastered: [...state.masteredIds],
+            starred: [...state.starredIds],
+            bestStreak: state.mcqBest,
+            theme: state.theme,
+            lang: state.lang,
+          });
+        }
+      }
+      if (id === 'guide-modal') {
+        const chk = document.getElementById('guide-mute-check');
+        if (chk) chk.checked = localStorage.getItem(STORE.GUIDE_MUTED) === 'true';
+      }
+    }
+
+    function closeModals() {
+      ['theme-modal', 'audio-modal', 'backup-modal', 'guide-modal'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function saveGuideMutePreference() {
+      const chk = document.getElementById('guide-mute-check');
+      if (chk) {
+        try { localStorage.setItem(STORE.GUIDE_MUTED, String(chk.checked)); } catch {}
+      }
+    }
+
+    // =========================================================================
+    // 14. GLOBAL EVENT DELEGATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      // Backdrop clicks close modal
+      if (['theme-modal', 'audio-modal', 'backup-modal', 'guide-modal'].includes(e.target.id)) {
+        if (e.target.id === 'guide-modal') saveGuideMutePreference();
+        closeModals();
+        return;
+      }
+
+      // Flashcard flip when tapping card surface (not buttons inside it)
+      if (e.target.closest('#flashcard-stage') && !e.target.closest('button')) {
+        state.cardFlipped = !state.cardFlipped;
+        renderFlashcard();
+        return;
+      }
+
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+
+      switch (action) {
+        case 'switch-tab':
+          switchTab(btn.getAttribute('data-tab'));
+          break;
+        case 'set-lang':
+          state.lang = btn.getAttribute('data-lang');
+          try { localStorage.setItem(STORE.LANG, state.lang); } catch {}
+          updateLangUI();
+          break;
+        case 'cycle-lang': {
+          const order = ['both', 'en', 'zh'];
+          state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+          try { localStorage.setItem(STORE.LANG, state.lang); } catch {}
+          updateLangUI();
+          showToast(state.lang === 'both' ? 'EN + 中文' : state.lang === 'zh' ? '中文' : 'English');
+          break;
+        }
+        case 'open-theme-modal':
+          openModal('theme-modal');
+          break;
+        case 'select-theme':
+          applyTheme(btn.getAttribute('data-theme-id'));
+          renderThemeModal();
+          break;
+        case 'open-audio-modal':
+          openModal('audio-modal');
+          break;
+        case 'set-engine':
+          state.engine = btn.getAttribute('data-engine');
+          try { localStorage.setItem(STORE.ENGINE, state.engine); } catch {}
+          updateAudioUI();
+          break;
+        case 'set-speed':
+          state.speed = parseFloat(btn.getAttribute('data-speed')) || 1.0;
+          try { localStorage.setItem(STORE.SPEED, String(state.speed)); } catch {}
+          updateAudioUI();
+          break;
+        case 'test-voice':
+          speakKorean('안녕하세요! 한국어 공부를 열심히 합시다.');
+          break;
+        case 'open-backup-modal':
+          openModal('backup-modal');
+          break;
+        case 'open-guide-modal':
+          openModal('guide-modal');
+          break;
+        case 'close-guide':
+          saveGuideMutePreference();
+          closeModals();
+          break;
+        case 'close-modals':
+          closeModals();
+          break;
+        case 'speak':
+          speakKorean(btn.getAttribute('data-kr'));
+          break;
+        case 'set-study-cat':
+          state.studyCat = btn.getAttribute('data-cat');
+          renderStudy();
+          break;
+        case 'set-status-filter':
+          state.studyStatus = btn.getAttribute('data-status');
+          renderStudy();
+          break;
+        case 'toggle-malay':
+          state.showMalay = !state.showMalay;
+          renderStudy();
+          break;
+        case 'toggle-meaning':
+          state.showMeaning = !state.showMeaning;
+          renderStudy();
+          break;
+        case 'toggle-star': {
+          const id = btn.getAttribute('data-id');
+          if (state.starredIds.has(id)) state.starredIds.delete(id);
+          else state.starredIds.add(id);
+          saveSet(STORE.STARRED, state.starredIds);
+          updateProgressUI();
+          renderStudy();
+          break;
+        }
+        case 'toggle-master': {
+          const id = btn.getAttribute('data-id');
+          if (state.masteredIds.has(id)) state.masteredIds.delete(id);
+          else state.masteredIds.add(id);
+          saveSet(STORE.MASTERED, state.masteredIds);
+          updateProgressUI();
+          renderStudy();
+          break;
+        }
+        case 'set-quiz-mode':
+          state.quizMode = btn.getAttribute('data-mode');
+          renderQuiz();
+          break;
+        case 'toggle-mcq-dir':
+          state.mcqDir = state.mcqDir === 'kr-to-meaning' ? 'meaning-to-kr' : 'kr-to-meaning';
+          nextMcqQuestion();
+          renderMcq();
+          break;
+        case 'pick-mcq': {
+          if (state.mcqAnswered || !state.mcqCurrent) return;
+          const picked = btn.getAttribute('data-id');
+          state.mcqPickedId = picked;
+          state.mcqAnswered = true;
+          state.mcqTotal++;
+          if (picked === state.mcqCurrent.id) {
+            state.mcqCorrect++;
+            state.mcqStreak++;
+            if (state.mcqStreak > state.mcqBest) {
+              state.mcqBest = state.mcqStreak;
+              try { localStorage.setItem(STORE.BEST_STREAK, String(state.mcqBest)); } catch {}
+            }
+            speakKorean(state.mcqCurrent.kr);
+          } else {
+            state.mcqStreak = 0;
+          }
+          renderMcq();
+          break;
+        }
+        case 'next-mcq':
+          nextMcqQuestion();
+          renderMcq();
+          break;
+        case 'reset-mcq':
+          state.mcqCorrect = 0;
+          state.mcqTotal = 0;
+          state.mcqStreak = 0;
+          nextMcqQuestion();
+          renderMcq();
+          break;
+        case 'shuffle-recall':
+          state.recallItems.sort(() => Math.random() - 0.5);
+          renderRecall();
+          break;
+        case 'toggle-recall': {
+          const id = btn.getAttribute('data-id');
+          if (state.revealedRecallIds.has(id)) state.revealedRecallIds.delete(id);
+          else state.revealedRecallIds.add(id);
+          renderRecall();
+          break;
+        }
+        case 'toggle-all-recall': {
+          const items = state.quizCat === 'all' ? state.recallItems : state.recallItems.filter((v) => v.cat === state.quizCat);
+          const allShown = items.every((v) => state.revealedRecallIds.has(v.id));
+          items.forEach((v) => allShown ? state.revealedRecallIds.delete(v.id) : state.revealedRecallIds.add(v.id));
+          renderRecall();
+          break;
+        }
+        case 'shuffle-cards':
+          state.cardDeck.sort(() => Math.random() - 0.5);
+          state.cardIdx = 0;
+          state.cardFlipped = false;
+          renderFlashcard();
+          break;
+        case 'fc-prev':
+          stepCard(-1);
+          break;
+        case 'fc-next':
+          stepCard(1);
+          break;
+        case 'fc-flip':
+          state.cardFlipped = !state.cardFlipped;
+          renderFlashcard();
+          break;
+        case 'fc-speak': {
+          const item = state.cardDeck[state.cardIdx];
+          if (item) speakKorean(item.kr);
+          break;
+        }
+        case 'fc-star': {
+          const item = state.cardDeck[state.cardIdx];
+          if (!item) return;
+          if (state.starredIds.has(item.id)) state.starredIds.delete(item.id);
+          else state.starredIds.add(item.id);
+          saveSet(STORE.STARRED, state.starredIds);
+          updateProgressUI();
+          renderFlashcard();
+          break;
+        }
+        case 'fc-master': {
+          const item = state.cardDeck[state.cardIdx];
+          if (!item) return;
+          if (state.masteredIds.has(item.id)) state.masteredIds.delete(item.id);
+          else state.masteredIds.add(item.id);
+          saveSet(STORE.MASTERED, state.masteredIds);
+          updateProgressUI();
+          renderFlashcard();
+          break;
+        }
+        case 'set-verb-mode':
+          state.verbMode = btn.getAttribute('data-mode');
+          renderVerbs();
+          break;
+        case 'toggle-verb-cell': {
+          const cell = btn.getAttribute('data-cell');
+          if (state.revealedVerbCells.has(cell)) state.revealedVerbCells.delete(cell);
+          else state.revealedVerbCells.add(cell);
+          renderVerbs();
+          break;
+        }
+        case 'check-all-verbs':
+          checkAllVerbs();
+          break;
+        case 'clear-verb-inputs':
+          state.verbInputs = {};
+          document.getElementById('verb-type-score').textContent = '0 / 0';
+          renderVerbs();
+          break;
+        case 'answer-num-quiz': {
+          if (state.numQuizLocked) return;
+          state.numQuizLocked = true;
+          const choice = btn.getAttribute('data-choice');
+          const q = COUNTERS_DATA[state.numQuizIdx % COUNTERS_DATA.length];
+          state.numQuizTotal++;
+          const fb = document.getElementById('num-quiz-feedback');
+          if (choice === q.type) {
+            state.numQuizCorrect++;
+            fb.textContent = `✓ Correct! Example: ${q.ex}`;
+            fb.className = 'text-xs sm:text-sm font-bold text-emerald-600 min-h-[20px]';
+            speakKorean(q.ex);
+          } else {
+            fb.textContent = `✕ ${q.kr} uses ${q.type === 'pure' ? 'Pure Korean (固有数)' : 'Sino-Korean (汉字数)'} — Ex: ${q.ex}`;
+            fb.className = 'text-xs sm:text-sm font-bold text-rose-600 min-h-[20px]';
+          }
+          document.getElementById('num-quiz-score').textContent = `Score: ${state.numQuizCorrect} / ${state.numQuizTotal}`;
+          setTimeout(() => {
+            state.numQuizIdx = (state.numQuizIdx + 1) % COUNTERS_DATA.length;
+            state.numQuizLocked = false;
+            fb.textContent = '';
+            renderNumbersLab();
+          }, 1250);
+          break;
+        }
+        case 'copy-backup': {
+          const area = document.getElementById('backup-json-area');
+          if (area) {
+            area.select();
+            try {
+              document.execCommand('copy');
+              document.getElementById('backup-feedback').textContent = '✓ Backup JSON copied!';
+            } catch {
+              document.getElementById('backup-feedback').textContent = 'Select & copy manually.';
+            }
+          }
+          break;
+        }
+        case 'restore-backup': {
+          try {
+            const raw = document.getElementById('backup-json-area').value;
+            const data = JSON.parse(raw);
+            if (Array.isArray(data.mastered)) {
+              state.masteredIds = new Set(data.mastered);
+              saveSet(STORE.MASTERED, state.masteredIds);
+            }
+            if (Array.isArray(data.starred)) {
+              state.starredIds = new Set(data.starred);
+              saveSet(STORE.STARRED, state.starredIds);
+            }
+            if (typeof data.bestStreak === 'number') {
+              state.mcqBest = data.bestStreak;
+              localStorage.setItem(STORE.BEST_STREAK, String(state.mcqBest));
+            }
+            if (data.theme) applyTheme(data.theme);
+            if (data.lang) {
+              state.lang = data.lang;
+              localStorage.setItem(STORE.LANG, state.lang);
+            }
+            updateProgressUI();
+            updateLangUI();
+            document.getElementById('backup-feedback').textContent = '✓ Progress restored!';
+          } catch {
+            document.getElementById('backup-feedback').textContent = '✕ Invalid JSON format.';
+          }
+          break;
+        }
+        case 'arm-reset': {
+          if (!state.resetArmed) {
+            state.resetArmed = true;
+            btn.textContent = 'Tap Again to Confirm';
+            return;
+          }
+          state.masteredIds.clear();
+          state.starredIds.clear();
+          state.mcqBest = 0;
+          saveSet(STORE.MASTERED, state.masteredIds);
+          saveSet(STORE.STARRED, state.starredIds);
+          try { localStorage.setItem(STORE.BEST_STREAK, '0'); } catch {}
+          state.resetArmed = false;
+          btn.textContent = 'Reset Progress';
+          updateProgressUI();
+          renderCurrentTab();
+          document.getElementById('backup-feedback').textContent = '✓ All progress cleared.';
+          break;
+        }
+      }
+    });
+
+    // Input & Select Listeners
+    document.getElementById('study-search').addEventListener('input', (e) => {
+      state.studySearch = e.target.value;
+      renderStudy();
+    });
+
+    document.getElementById('quiz-cat-select').addEventListener('change', (e) => {
+      state.quizCat = e.target.value;
+      nextMcqQuestion();
+      renderQuiz();
+    });
+
+    document.getElementById('card-cat-select').addEventListener('change', (e) => {
+      state.cardCat = e.target.value;
+      rebuildCardDeck();
+      renderFlashcard();
+    });
+
+    document.getElementById('native-voice-select').addEventListener('change', (e) => {
+      state.voiceName = e.target.value;
+      try { localStorage.setItem(STORE.VOICE, state.voiceName); } catch {}
+      updateAudioUI();
+    });
+
+    document.getElementById('autoplay-check').addEventListener('change', (e) => {
+      state.autoplay = e.target.checked;
+      try { localStorage.setItem(STORE.AUTOPLAY, String(state.autoplay)); } catch {}
+    });
+
+    document.addEventListener('input', (e) => {
+      const cell = e.target.getAttribute && e.target.getAttribute('data-verb-input');
+      if (cell) {
+        state.verbInputs[cell] = e.target.value;
+        state.verbInputs[`${cell}_status`] = '';
+      }
+    });
+
+    // Keyboard shortcuts (Flashcards & Escape)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        saveGuideMutePreference();
+        closeModals();
+        return;
+      }
+      if (state.tab !== 'cards') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        state.cardFlipped = !state.cardFlipped;
+        renderFlashcard();
+      } else if (e.key === 'ArrowRight') {
+        stepCard(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepCard(-1);
+      } else if (e.key.toLowerCase() === 'a') {
+        const item = state.cardDeck[state.cardIdx];
+        if (item) speakKorean(item.kr);
+      }
+    });
+
+    // Online/Offline listener for live audio status
+    window.addEventListener('online', updateAudioUI);
+    window.addEventListener('offline', updateAudioUI);
+
+    // =========================================================================
+    // 15. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      if (hasSpeech) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+      applyTheme(state.theme);
+      populateSelects();
+      updateLangUI();
+      updateAudioUI();
+      updateProgressUI();
+      nextMcqQuestion();
+      switchTab('study');
+
+      if (localStorage.getItem(STORE.GUIDE_MUTED) !== 'true') {
+        openModal('guide-modal');
+      }
+    };
+  </script>
+</body>
+</html>

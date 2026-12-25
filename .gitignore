@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Local lecture recordings & course videos (excluded from public repo)
+Korean Elementary 1/
+*.mp4
+*.MP4
